@@ -3,3 +3,4 @@ export * from './recentSearchesStore';
 export { MAX_RECENT_SEARCHES } from './recentSearches';
 export * from './premiumStore';
 export * from './favouritesStore';
+export * from './scanHistoryStore';

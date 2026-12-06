@@ -1,6 +1,7 @@
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 import { getProductRepository, type ProductFilters, type SortKey } from '@/src/data';
+import { pickSuggestions } from '@/src/lib/scanSuggestions';
 
 import { queryKeys } from './queryKeys';
 
@@ -43,5 +44,14 @@ export function useAlternatives(productId: string, limit = 20) {
   return useQuery({
     queryKey: queryKeys.alternatives(productId),
     queryFn: () => getProductRepository().getAlternatives(productId, limit),
+  });
+}
+
+/** Top tested products (never Unsafe or stale) for the Not-tested sheet. */
+export function useScanSuggestions() {
+  return useQuery({
+    queryKey: queryKeys.search('', NO_FILTERS, 'grade'),
+    queryFn: () => getProductRepository().search('', NO_FILTERS, 'grade'),
+    select: (products) => pickSuggestions(products),
   });
 }
