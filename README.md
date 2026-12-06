@@ -58,6 +58,12 @@ with no further setup):
 cp apps/mobile/.env.example apps/mobile/.env
 ```
 
+**Typed routes:** Expo Router generates `apps/mobile/.expo/types/router.d.ts`
+(git-ignored) when the dev server starts. After a fresh clone, run
+`npm run mobile` once before `npm run typecheck`; until then typecheck can fail
+on route paths such as `/product/[id]`. The same applies after adding a route
+file.
+
 ## Commands
 
 Run from the repo root unless noted.

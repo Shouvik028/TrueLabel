@@ -32,7 +32,7 @@ function TopInCategory({ categoryId, name }: { categoryId: string; name: string 
       <SectionHeader
         title={`Top in ${name}`}
         actionLabel="See all"
-        onAction={() => router.navigate({ pathname: '/search', params: { category: categoryId } })}
+        onAction={() => router.navigate({ pathname: '/search', params: { category: categoryId, t: String(Date.now()) } })}
       />
       {isPending ? <CardListSkeleton /> : null}
       {isError ? (
