@@ -35,6 +35,7 @@ If documents conflict, precedence is: user instruction > DECISIONS.md > SCORING.
 6. **Two-person rule.** The user who entered lab results cannot approve or publish them. Enforce this in the database, not just the UI.
 7. **No real brand names in mock or seed data.** Use clearly fictional brands (e.g. "Demo Nutrition Co."). Publishing fake scores for real brands is a legal risk.
 8. **No secrets in the repo.** Use `.env` files (git-ignored) and commit `.env.example` with placeholder values. Mobile public config uses the `EXPO_PUBLIC_` prefix.
+9. **Never run `npm audit fix --force`; it downgrades Expo and breaks the project.** Plain `npm audit fix` only with the user's approval.
 
 ## How to work
 

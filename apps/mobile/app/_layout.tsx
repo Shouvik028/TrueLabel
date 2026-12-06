@@ -47,6 +47,7 @@ function Navigation() {
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
         <Stack.Screen name="product/[id]" />
         <Stack.Screen name="requests" />
+        <Stack.Screen name="methodology" />
         <Stack.Screen name="gallery" options={{ headerShown: true, title: 'Component gallery' }} />
       </Stack>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />

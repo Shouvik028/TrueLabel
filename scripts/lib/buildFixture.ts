@@ -7,10 +7,12 @@ import {
 } from '@truelabel/core';
 
 import type {
+  AdditiveDetail,
   ContaminantResultRow,
   LabelVsLabRow,
   MockFixture,
   ProductDetail,
+  SafetyTriggerRow,
   ScoreHistoryEntry,
 } from '../../apps/mobile/src/data/types';
 import {
@@ -18,6 +20,7 @@ import {
   BRANDS,
   CATEGORIES,
   LABEL_VERSION_ADDITIVES,
+  LABS,
   LABEL_VERSIONS,
   PRODUCTS,
   PRODUCT_BARCODES,
@@ -43,6 +46,7 @@ const ALLERGEN_CODES = TEST_PARAMETERS.filter((p) => p.kind === 'allergen').map(
 export function buildFixture(): MockFixture {
   const brandsById = new Map(BRANDS.map((b) => [b.id, b]));
   const categoriesById = new Map(CATEGORIES.map((c) => [c.id, c]));
+  const labsById = new Map(LABS.map((l) => [l.id, l]));
   const additivesById = new Map(ADDITIVES.map((a) => [a.id, a]));
   const testParametersByCode = new Map(TEST_PARAMETERS.map((p) => [p.code, p]));
 
@@ -73,13 +77,20 @@ export function buildFixture(): MockFixture {
     const label = LABEL_VERSIONS.find((lv) => lv.productId === product.id && lv.isCurrent);
     if (!label) throw new Error(`no current label version for ${product.id}`);
 
-    const additiveConcernLevels = LABEL_VERSION_ADDITIVES.filter(
+    const additiveDetails: AdditiveDetail[] = LABEL_VERSION_ADDITIVES.filter(
       (link) => link.labelVersionId === label.id,
     ).map((link) => {
       const additive = additivesById.get(link.additiveId);
       if (!additive) throw new Error(`unknown additive ${link.additiveId}`);
-      return additive.concern;
+      return {
+        id: additive.id,
+        name: additive.name,
+        eNumber: additive.eNumber,
+        concern: additive.concern,
+        rationale: additive.rationale,
+      };
     });
+    const additiveConcernLevels = additiveDetails.map((a) => a.concern);
 
     const batches = batchesByProduct.get(product.id) ?? [];
     if (batches.length === 0) throw new Error(`no test batches for ${product.id}`);
@@ -87,6 +98,7 @@ export function buildFixture(): MockFixture {
     const history: ScoreHistoryEntry[] = [];
     let latestLabelVsLab: LabelVsLabRow[] = [];
     let latestContaminants: ContaminantResultRow[] = [];
+    let latestTriggers: SafetyTriggerRow[] = [];
 
     for (const batch of batches) {
       const contaminants: ContaminantReading[] = batch.contaminants.map((c) => ({
@@ -150,6 +162,11 @@ export function buildFixture(): MockFixture {
         limit: c.limit,
         ratio: c.ratio,
       }));
+      latestTriggers = safety.triggers.map((t) =>
+        t.kind === 'contaminant'
+          ? { kind: 'contaminant', parameterCode: t.parameterCode, level: t.level }
+          : { kind: 'allergen', allergenCode: t.allergenCode, level: t.level },
+      );
     }
 
     // Latest cycle (batches sorted ascending) is the current published state.
@@ -160,6 +177,9 @@ export function buildFixture(): MockFixture {
       testFrequencyMonths: product.testFrequencyMonths,
       asOf: GENERATED_ASOF,
     });
+
+    const lab = labsById.get(latestBatch.labId);
+    if (!lab) throw new Error(`unknown lab ${latestBatch.labId} for ${latestBatch.id}`);
 
     const detail: ProductDetail = {
       id: product.id,
@@ -189,6 +209,19 @@ export function buildFixture(): MockFixture {
         vegMark: label.vegMark,
         processingLevel: label.processingLevel,
         capturedAt: label.capturedAt,
+      },
+      additives: additiveDetails,
+      safetyTriggers: latestTriggers,
+      testInfo: {
+        batchId: latestBatch.id,
+        cycleNumber: latestBatch.cycleNumber,
+        labName: lab.name,
+        labAccreditation: lab.accreditation,
+        lotNumber: latestBatch.lotNumber,
+        purchaseStore: latestBatch.purchaseStore,
+        purchaseDate: latestBatch.purchaseDate,
+        expiryDate: latestBatch.expiryDate,
+        methodologyVersion: METHODOLOGY_VERSION,
       },
       premium: {
         labelVsLab: latestLabelVsLab,

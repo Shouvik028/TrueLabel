@@ -37,3 +37,11 @@ export function useProduct(id: string) {
     queryFn: () => getProductRepository().getById(id),
   });
 }
+
+/** Same-category products, best first; the screen filters to "better-rated" and applies the Premium gate. */
+export function useAlternatives(productId: string, limit = 20) {
+  return useQuery({
+    queryKey: queryKeys.alternatives(productId),
+    queryFn: () => getProductRepository().getAlternatives(productId, limit),
+  });
+}

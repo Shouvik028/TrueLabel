@@ -1,4 +1,11 @@
-import type { AccuracyBand, Grade, NutrientCode, SafetyStatus, VegMark } from '@truelabel/core';
+import type {
+  AccuracyBand,
+  ConcernLevel,
+  Grade,
+  NutrientCode,
+  SafetyStatus,
+  VegMark,
+} from '@truelabel/core';
 
 /**
  * Mirrors ARCHITECTURE.md §5 `product_public` view — one row per active
@@ -80,9 +87,42 @@ export interface LabelVersionSummary {
   capturedAt: string;
 }
 
+/** Mirrors `additives` joined through `label_version_additives` (public). */
+export interface AdditiveDetail {
+  id: string;
+  name: string;
+  eNumber: string;
+  concern: ConcernLevel;
+  rationale: string;
+}
+
+/**
+ * Why the safety status is Caution or Unsafe (SCORING.md §2). Public: it names
+ * the parameter but carries no measured value, so contaminant numbers stay Premium.
+ */
+export type SafetyTriggerRow =
+  | { kind: 'contaminant'; parameterCode: string; level: 'caution' | 'unsafe' }
+  | { kind: 'allergen'; allergenCode: string; level: 'caution' };
+
+/** Lab and batch behind the published score (public: attribution, never generalised). */
+export interface TestInfo {
+  batchId: string;
+  cycleNumber: number;
+  labName: string;
+  labAccreditation: string;
+  lotNumber: string;
+  purchaseStore: string;
+  purchaseDate: string;
+  expiryDate: string;
+  methodologyVersion: string;
+}
+
 export interface ProductDetail extends ProductPublicRow {
   barcodes: string[];
   labelVersion: LabelVersionSummary;
+  additives: AdditiveDetail[];
+  safetyTriggers: SafetyTriggerRow[];
+  testInfo: TestInfo;
   premium: ProductPremiumDetail;
 }
 
