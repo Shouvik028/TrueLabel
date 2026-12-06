@@ -26,3 +26,6 @@ export * from './ContaminantRow';
 export * from './ScoreHistoryChart';
 export * from './ProductPageSkeleton';
 export * from './InfoRow';
+export * from './ScannerCamera';
+export * from './CameraPermissionPrompt';
+export * from './SimulateScan';

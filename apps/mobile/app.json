@@ -37,6 +37,12 @@
           }
         }
       ],
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "TrueLabel uses the camera only to read barcodes on packaging. Photos and video are never saved."
+        }
+      ],
       "expo-font",
       "expo-image",
       "expo-web-browser",

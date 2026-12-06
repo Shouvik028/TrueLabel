@@ -3,6 +3,7 @@ import { router } from 'expo-router';
 import { Pressable, ScrollView, Switch, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { SimulateScan } from '@/src/components';
 import { useOnboardingStore, usePremiumStore } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
@@ -60,6 +61,10 @@ export default function ProfileScreen() {
               trackColor={{ true: theme.colors.premium }}
             />
           </View>
+          <Text style={[theme.type.heading, { color: theme.colors.text, marginTop: theme.spacing.sm }]} accessibilityRole="header">
+            Simulate scan
+          </Text>
+          <SimulateScan />
           <Pressable
             onPress={() => router.push('/gallery')}
             accessibilityRole="button"
