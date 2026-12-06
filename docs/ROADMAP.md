@@ -52,8 +52,8 @@ Legend: 📱 = check on iPhone in Expo Go.
 - [x] Product page with all sections; Premium sections behind `PremiumLock`
 - [x] Barcode scanner (`expo-camera`), permission flow, torch, haptics, match → product, no match → Not tested sheet
 - [x] Developer "simulate scan" input (Profile → Developer)
-- [ ] Saved (favourites + scan history, local persistence for now)
-- [ ] Test request queue with upvotes (local for now)
+- [x] Saved (favourites + scan history, local persistence for now)
+- [x] Test request queue with upvotes (local for now)
 - [ ] Compare (up to 3), Premium-gated
 - [ ] Paywall screen + `MockPremiumService` + Developer premium toggle
 - [ ] Methodology screen driven by `packages/core` config

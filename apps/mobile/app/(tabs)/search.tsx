@@ -89,7 +89,10 @@ export default function SearchScreen() {
     addRecent(text);
     router.push({ pathname: '/product/[id]', params: { id: product.id } });
   };
-  const requestTesting = () => router.push('/requests');
+  const requestTesting = () => {
+    const query = text.trim();
+    router.push(query ? { pathname: '/request/new', params: { query } } : '/request/new');
+  };
 
   const header = (
     <View style={{ gap: theme.spacing.md, paddingBottom: theme.spacing.md }}>

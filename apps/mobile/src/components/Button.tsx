@@ -7,15 +7,18 @@ export interface ButtonProps {
   onPress: () => void;
   variant?: 'primary' | 'text';
   accessibilityLabel?: string;
+  disabled?: boolean;
 }
 
-export function Button({ label, onPress, variant = 'primary', accessibilityLabel }: ButtonProps) {
+export function Button({ label, onPress, variant = 'primary', accessibilityLabel, disabled = false }: ButtonProps) {
   const theme = useTheme();
   const primary = variant === 'primary';
 
   return (
     <Pressable
       onPress={onPress}
+      disabled={disabled}
+      accessibilityState={{ disabled }}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel ?? label}
       style={[
@@ -25,6 +28,7 @@ export function Button({ label, onPress, variant = 'primary', accessibilityLabel
           paddingHorizontal: theme.spacing.lg,
           borderRadius: theme.radius.md,
           backgroundColor: primary ? theme.colors.accent : 'transparent',
+          opacity: disabled ? 0.4 : 1,
         },
       ]}>
       <Text

@@ -8,15 +8,18 @@ import {
   EmptyState,
   HomeSkeleton,
   ProductSummaryCard,
+  RequestRow,
   SearchBar,
   SectionHeader,
 } from '@/src/components';
 import { CATEGORIES, type ProductSummary } from '@/src/data';
 import { useProductsByCategory, useRecentlyTested } from '@/src/hooks/useProducts';
+import { useRequestQueue } from '@/src/hooks/useRequests';
 import { useTheme } from '@/src/theme';
 
 const RECENT_LIMIT = 8;
 const TOP_LIMIT = 3;
+const MOST_REQUESTED_LIMIT = 3;
 const CAROUSEL_CARD_WIDTH = 320;
 
 function openProduct(product: ProductSummary) {
@@ -58,6 +61,7 @@ export default function HomeScreen() {
   // Subscribing here too means the first load shows one skeleton for the whole screen.
   const whey = useProductsByCategory(CATEGORIES[0]!.id, 'grade');
   const bars = useProductsByCategory(CATEGORIES[1]!.id, 'grade');
+  const mostRequested = useRequestQueue().slice(0, MOST_REQUESTED_LIMIT);
   const isInitialLoad = recent.isPending && whey.isPending && bars.isPending;
 
   return (
@@ -135,26 +139,10 @@ export default function HomeScreen() {
           ))}
 
           <View style={{ gap: theme.spacing.sm }}>
-            <SectionHeader title="Most requested" />
-            <Pressable
-              onPress={() => router.push('/requests')}
-              accessibilityRole="button"
-              accessibilityLabel="Most requested products. Test requests are coming soon."
-              style={[
-                styles.teaser,
-                {
-                  minHeight: theme.minTouchTarget,
-                  padding: theme.spacing.lg,
-                  gap: theme.spacing.md,
-                  borderRadius: theme.radius.md,
-                  backgroundColor: theme.colors.surface,
-                },
-              ]}>
-              <Ionicons name="megaphone-outline" size={24} color={theme.colors.textMuted} />
-              <Text style={{ flex: 1, color: theme.colors.textMuted, fontSize: theme.type.body.fontSize }}>
-                Soon you can request products to be lab tested and vote on what we test next.
-              </Text>
-            </Pressable>
+            <SectionHeader title="Most requested" actionLabel="See all" onAction={() => router.push('/requests')} />
+            {mostRequested.map((item) => (
+              <RequestRow key={item.id} item={item} onPress={() => router.push('/requests')} />
+            ))}
           </View>
         </>
       )}
@@ -167,9 +155,5 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  teaser: {
-    flexDirection: 'row',
-    alignItems: 'center',
   },
 });

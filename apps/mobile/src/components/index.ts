@@ -29,3 +29,6 @@ export * from './InfoRow';
 export * from './ScannerCamera';
 export * from './CameraPermissionPrompt';
 export * from './SimulateScan';
+export * from './SegmentedControl';
+export * from './RequestRow';
+export * from './TextField';
