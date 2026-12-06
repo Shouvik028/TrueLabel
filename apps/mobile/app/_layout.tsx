@@ -47,6 +47,7 @@ function Navigation() {
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
         <Stack.Screen name="product/[id]" />
         <Stack.Screen name="requests" />
+        <Stack.Screen name="request/new" />
         <Stack.Screen
           name="not-tested"
           options={{ presentation: 'transparentModal', animation: 'fade', contentStyle: { backgroundColor: 'transparent' } }}

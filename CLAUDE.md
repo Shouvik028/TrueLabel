@@ -43,6 +43,7 @@ If documents conflict, precedence is: user instruction > DECISIONS.md > SCORING.
 - Before a phase, give the user a short plan (files to create or change, packages to add). Wait for approval if the phase adds dependencies or changes the database schema.
 - Work in small steps. After each task: run the checks below, tick the box in `ROADMAP.md`, and stop for the user to review. Do not commit (see "Git rules").
 - At the end of each phase, tell the user exactly how to see the result on their iPhone (see "Run on iPhone").
+- Append each branch's iPhone checklist to docs/DEVICE-CHECKS.md.
 - If something is ambiguous, ask. Do not invent product rules; scoring rules come only from `docs/SCORING.md`.
 - Record any non-obvious technical choice in `docs/DECISIONS.md` (date, decision, reason, alternatives).
 

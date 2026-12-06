@@ -1,6 +1,6 @@
-import { keepPreviousData, useQuery } from '@tanstack/react-query';
+import { keepPreviousData, useQueries, useQuery } from '@tanstack/react-query';
 
-import { getProductRepository, type ProductFilters, type SortKey } from '@/src/data';
+import { getProductRepository, type ProductFilters, type ProductSummary, type SortKey } from '@/src/data';
 import { pickSuggestions } from '@/src/lib/scanSuggestions';
 
 import { queryKeys } from './queryKeys';
@@ -54,4 +54,24 @@ export function useScanSuggestions() {
     queryFn: () => getProductRepository().search('', NO_FILTERS, 'grade'),
     select: (products) => pickSuggestions(products),
   });
+}
+
+export interface ProductLookup {
+  /** One entry per requested id, in order: the product, null if it no longer exists, undefined while loading. */
+  products: (ProductSummary | null | undefined)[];
+  isPending: boolean;
+}
+
+/** Fetches several products by id (Saved favourites and history). Shares the cache with `useProduct`. */
+export function useProductsByIds(ids: readonly string[]): ProductLookup {
+  const results = useQueries({
+    queries: ids.map((id) => ({
+      queryKey: queryKeys.detail(id),
+      queryFn: () => getProductRepository().getById(id),
+    })),
+  });
+  return {
+    products: results.map((result) => result.data),
+    isPending: results.some((result) => result.isPending),
+  };
 }

@@ -3,10 +3,12 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Animated, { SlideInDown } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, ProductSummaryCard, SectionHeader } from '@/src/components';
+import { Button, NoticeBanner, ProductSummaryCard, SectionHeader } from '@/src/components';
 import type { ProductSummary } from '@/src/data';
 import { useReduceMotion } from '@/src/hooks/useReduceMotion';
 import { useScanSuggestions } from '@/src/hooks/useProducts';
+import { useRequestActions, useRequestForBarcode } from '@/src/hooks/useRequests';
+import { formatVotes } from '@/src/lib/requests';
 import { useTheme } from '@/src/theme';
 
 const BACKDROP = 'rgba(0,0,0,0.5)';
@@ -19,6 +21,8 @@ export default function NotTestedSheet() {
   const reduceMotion = useReduceMotion();
   const { barcode } = useLocalSearchParams<{ barcode?: string }>();
   const suggestions = useScanSuggestions();
+  const existing = useRequestForBarcode(barcode);
+  const { toggleVote } = useRequestActions();
 
   const openProduct = (product: ProductSummary) =>
     router.replace({ pathname: '/product/[id]', params: { id: product.id } });
@@ -58,7 +62,26 @@ export default function NotTestedSheet() {
             .
           </Text>
 
-          <Button label="Request testing" onPress={() => router.replace('/requests')} />
+          {existing ? (
+            <>
+              <NoticeBanner
+                tone="neutral"
+                icon="megaphone-outline"
+                title="Already requested"
+                messages={[`${existing.productName} · ${formatVotes(existing.totalVotes)}`]}
+              />
+              <Button
+                label={existing.myVoteWeight === null ? 'Upvote this request' : 'Remove my vote'}
+                onPress={() => toggleVote(existing.id)}
+              />
+              <Button label="See all requests" variant="text" onPress={() => router.replace('/requests')} />
+            </>
+          ) : (
+            <Button
+              label="Request testing"
+              onPress={() => router.replace({ pathname: '/request/new', params: { barcode } })}
+            />
+          )}
 
           {suggestions.data && suggestions.data.length > 0 ? (
             <View style={{ gap: theme.spacing.sm, marginTop: theme.spacing.sm }}>
