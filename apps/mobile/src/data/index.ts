@@ -2,6 +2,7 @@ import { MockProductRepository } from './mock/MockProductRepository';
 import type { ProductRepository } from './types';
 
 export * from './types';
+export * from './categories';
 export { ALL_MOCK_PRODUCTS } from './mock/MockProductRepository';
 
 let repository: ProductRepository | undefined;

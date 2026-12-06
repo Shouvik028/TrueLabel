@@ -47,8 +47,8 @@ Legend: 📱 = check on iPhone in Expo Go.
 
 - [x] Expo Router tab layout: Home, Search, Scan (raised centre), Saved, Profile
 - [x] Onboarding (3 slides) + goal picker; shown once (persisted)
-- [ ] Home screen
-- [ ] Search with filters, sort, recent searches, no-results → request CTA
+- [x] Home screen
+- [x] Search with filters, sort, recent searches, no-results → request CTA
 - [ ] Product page with all sections; Premium sections behind `PremiumLock`
 - [ ] Barcode scanner (`expo-camera`), permission flow, torch, haptics, match → product, no match → Not tested sheet
 - [ ] Developer "simulate scan" input (Profile → Developer)

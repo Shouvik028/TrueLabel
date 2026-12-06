@@ -1,0 +1,39 @@
+import { keepPreviousData, useQuery } from '@tanstack/react-query';
+
+import { getProductRepository, type ProductFilters, type SortKey } from '@/src/data';
+
+import { queryKeys } from './queryKeys';
+
+const NO_FILTERS: ProductFilters = {};
+
+/** Search over name, brand and variant, with filters and sort. */
+export function useSearch(query: string, filters: ProductFilters = NO_FILTERS, sort?: SortKey) {
+  return useQuery({
+    queryKey: queryKeys.search(query, filters, sort),
+    queryFn: () => getProductRepository().search(query, filters, sort),
+    placeholderData: keepPreviousData,
+  });
+}
+
+export function useProductsByCategory(categoryId: string, sort?: SortKey) {
+  return useQuery({
+    queryKey: queryKeys.category(categoryId, sort),
+    queryFn: () => getProductRepository().listByCategory(categoryId, sort),
+  });
+}
+
+/** Newest published scores across all categories. */
+export function useRecentlyTested(limit: number) {
+  return useQuery({
+    queryKey: queryKeys.search('', NO_FILTERS, 'recentlyTested'),
+    queryFn: () => getProductRepository().search('', NO_FILTERS, 'recentlyTested'),
+    select: (products) => products.slice(0, limit),
+  });
+}
+
+export function useProduct(id: string) {
+  return useQuery({
+    queryKey: queryKeys.detail(id),
+    queryFn: () => getProductRepository().getById(id),
+  });
+}

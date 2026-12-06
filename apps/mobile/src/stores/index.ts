@@ -1,1 +1,3 @@
 export * from './onboardingStore';
+export * from './recentSearchesStore';
+export { MAX_RECENT_SEARCHES } from './recentSearches';

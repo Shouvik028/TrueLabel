@@ -3,12 +3,14 @@ import {
   DefaultTheme as NavigationDefaultTheme,
   ThemeProvider as NavigationThemeProvider,
 } from 'expo-router/react-navigation';
+import { QueryClientProvider } from '@tanstack/react-query';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import 'react-native-reanimated';
 
+import { createQueryClient } from '@/src/data/queryClient';
 import { ThemeProvider, useTheme } from '@/src/theme';
 
 // Keep the splash up until app/index.tsx has seen the persisted onboarding state
@@ -43,6 +45,8 @@ function Navigation() {
         <Stack.Screen name="index" />
         <Stack.Screen name="onboarding" options={{ gestureEnabled: false }} />
         <Stack.Screen name="(tabs)" options={{ gestureEnabled: false }} />
+        <Stack.Screen name="product/[id]" />
+        <Stack.Screen name="requests" />
         <Stack.Screen name="gallery" options={{ headerShown: true, title: 'Component gallery' }} />
       </Stack>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
@@ -51,9 +55,13 @@ function Navigation() {
 }
 
 export default function RootLayout() {
+  const [queryClient] = useState(createQueryClient);
+
   return (
-    <ThemeProvider>
-      <Navigation />
-    </ThemeProvider>
+    <QueryClientProvider client={queryClient}>
+      <ThemeProvider>
+        <Navigation />
+      </ThemeProvider>
+    </QueryClientProvider>
   );
 }

@@ -9,9 +9,20 @@ export interface EmptyStateProps {
   message: string;
   actionLabel?: string;
   onAction?: () => void;
+  /** Shown below the primary action as a quieter, outlined button. */
+  secondaryActionLabel?: string;
+  onSecondaryAction?: () => void;
 }
 
-export function EmptyState({ icon, title, message, actionLabel, onAction }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  message,
+  actionLabel,
+  onAction,
+  secondaryActionLabel,
+  onSecondaryAction,
+}: EmptyStateProps) {
   const theme = useTheme();
 
   return (
@@ -44,6 +55,24 @@ export function EmptyState({ icon, title, message, actionLabel, onAction }: Empt
             },
           ]}>
           <Text style={[styles.actionText, { color: theme.colors.accentOn }]}>{actionLabel}</Text>
+        </Pressable>
+      ) : null}
+      {secondaryActionLabel && onSecondaryAction ? (
+        <Pressable
+          onPress={onSecondaryAction}
+          accessibilityRole="button"
+          accessibilityLabel={secondaryActionLabel}
+          style={[
+            styles.action,
+            {
+              minHeight: theme.minTouchTarget,
+              paddingHorizontal: theme.spacing.lg,
+              borderRadius: theme.radius.md,
+              borderWidth: StyleSheet.hairlineWidth,
+              borderColor: theme.colors.accent,
+            },
+          ]}>
+          <Text style={[styles.actionText, { color: theme.colors.accent }]}>{secondaryActionLabel}</Text>
         </Pressable>
       ) : null}
     </View>

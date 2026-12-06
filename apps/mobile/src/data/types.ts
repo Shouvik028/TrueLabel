@@ -97,7 +97,7 @@ export type SortKey = 'grade' | 'accuracy' | 'recentlyTested';
 
 /** ARCHITECTURE.md §4 — screens call hooks, hooks call the active repository. */
 export interface ProductRepository {
-  search(query: string, filters?: ProductFilters): Promise<ProductSummary[]>;
+  search(query: string, filters?: ProductFilters, sort?: SortKey): Promise<ProductSummary[]>;
   getById(id: string): Promise<ProductDetail | null>;
   getByBarcode(barcode: string): Promise<ProductSummary | null>;
   listByCategory(categoryId: string, sort?: SortKey): Promise<ProductSummary[]>;
