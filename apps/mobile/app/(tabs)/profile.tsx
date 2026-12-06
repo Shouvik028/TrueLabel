@@ -1,15 +1,17 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Switch, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { useOnboardingStore } from '@/src/stores';
+import { useOnboardingStore, usePremiumStore } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
 export default function ProfileScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const resetOnboarding = useOnboardingStore((state) => state.reset);
+  const isPremium = usePremiumStore((state) => state.isPremium);
+  const setPremium = usePremiumStore((state) => state.setPremium);
 
   const rowStyle = [
     styles.row,
@@ -45,6 +47,19 @@ export default function ProfileScreen() {
             accessibilityRole="header">
             Developer
           </Text>
+          <View style={rowStyle} accessible={false}>
+            <Ionicons name="star-outline" size={20} color={theme.colors.text} />
+            <Text style={[theme.type.body, styles.rowLabel, { color: theme.colors.text }]}>
+              Premium (mock)
+            </Text>
+            <Switch
+              value={isPremium}
+              onValueChange={setPremium}
+              accessibilityRole="switch"
+              accessibilityLabel="Premium (mock)"
+              trackColor={{ true: theme.colors.premium }}
+            />
+          </View>
           <Pressable
             onPress={() => router.push('/gallery')}
             accessibilityRole="button"

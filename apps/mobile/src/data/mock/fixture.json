@@ -37,6 +37,19 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w01-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1001",
+        "purchaseStore": "GreenMart Retail",
+        "purchaseDate": "2026-08-10",
+        "expiryDate": "2027-08-10",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -184,6 +197,19 @@
         "vegMark": "veg",
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w02-c2",
+        "cycleNumber": 2,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1003",
+        "purchaseStore": "CityBasket Online",
+        "purchaseDate": "2026-08-20",
+        "expiryDate": "2027-08-20",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [
@@ -343,6 +369,19 @@
         "processingLevel": 2,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w03-c1",
+        "cycleNumber": 1,
+        "labName": "Clearpath Testing Services",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1004",
+        "purchaseStore": "FreshCart Supermarket",
+        "purchaseDate": "2026-07-05",
+        "expiryDate": "2027-07-05",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -491,6 +530,27 @@
         "processingLevel": 3,
         "capturedAt": "2026-01-05"
       },
+      "additives": [
+        {
+          "id": "add-lecithin",
+          "name": "Soy lecithin",
+          "eNumber": "E322",
+          "concern": "low",
+          "rationale": "Common emulsifier, generally recognised as safe at typical use levels."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w04-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1005",
+        "purchaseStore": "QuickBuy Grocery",
+        "purchaseDate": "2026-04-01",
+        "expiryDate": "2027-04-01",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -638,6 +698,34 @@
         "vegMark": "veg",
         "processingLevel": 4,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [
+        {
+          "id": "add-bha",
+          "name": "Butylated hydroxyanisole",
+          "eNumber": "E320",
+          "concern": "high",
+          "rationale": "Synthetic antioxidant; classified as a possible carcinogen by some regulators."
+        },
+        {
+          "id": "add-caramel-color",
+          "name": "Caramel colour (class IV)",
+          "eNumber": "E150d",
+          "concern": "moderate",
+          "rationale": "Class IV caramel colour may contain trace 4-MEI; moderate concern at high intake."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w05-c3",
+        "cycleNumber": 3,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1008",
+        "purchaseStore": "MetroFresh Stores",
+        "purchaseDate": "2026-08-15",
+        "expiryDate": "2027-08-15",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [
@@ -807,6 +895,25 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [
+        {
+          "kind": "contaminant",
+          "parameterCode": "lead_mg_kg",
+          "level": "unsafe"
+        }
+      ],
+      "testInfo": {
+        "batchId": "batch-w06-c1",
+        "cycleNumber": 1,
+        "labName": "Clearpath Testing Services",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1009",
+        "purchaseStore": "GreenMart Retail",
+        "purchaseDate": "2026-09-05",
+        "expiryDate": "2027-09-05",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -954,6 +1061,19 @@
         "vegMark": "veg",
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w07-c2",
+        "cycleNumber": 2,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1011",
+        "purchaseStore": "CityBasket Online",
+        "purchaseDate": "2026-08-25",
+        "expiryDate": "2027-08-25",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [
@@ -1113,6 +1233,19 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w08-c1",
+        "cycleNumber": 1,
+        "labName": "Clearpath Testing Services",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1012",
+        "purchaseStore": "FreshCart Supermarket",
+        "purchaseDate": "2026-08-01",
+        "expiryDate": "2027-08-01",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -1261,6 +1394,19 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w09-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1013",
+        "purchaseStore": "QuickBuy Grocery",
+        "purchaseDate": "2026-07-20",
+        "expiryDate": "2027-07-20",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -1354,6 +1500,34 @@
         "vegMark": "veg",
         "processingLevel": 2,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [
+        {
+          "id": "add-lecithin",
+          "name": "Soy lecithin",
+          "eNumber": "E322",
+          "concern": "low",
+          "rationale": "Common emulsifier, generally recognised as safe at typical use levels."
+        },
+        {
+          "id": "add-msg",
+          "name": "Monosodium glutamate",
+          "eNumber": "E621",
+          "concern": "moderate",
+          "rationale": "Flavour enhancer; moderate concern for sensitive individuals at high intake."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-w10-c2",
+        "cycleNumber": 2,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-1015",
+        "purchaseStore": "MetroFresh Stores",
+        "purchaseDate": "2026-08-05",
+        "expiryDate": "2027-08-05",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [
@@ -1514,6 +1688,34 @@
         "processingLevel": 4,
         "capturedAt": "2026-01-05"
       },
+      "additives": [
+        {
+          "id": "add-caramel-color",
+          "name": "Caramel colour (class IV)",
+          "eNumber": "E150d",
+          "concern": "moderate",
+          "rationale": "Class IV caramel colour may contain trace 4-MEI; moderate concern at high intake."
+        },
+        {
+          "id": "add-msg",
+          "name": "Monosodium glutamate",
+          "eNumber": "E621",
+          "concern": "moderate",
+          "rationale": "Flavour enhancer; moderate concern for sensitive individuals at high intake."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b01-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2001",
+        "purchaseStore": "GreenMart Retail",
+        "purchaseDate": "2026-08-12",
+        "expiryDate": "2027-02-12",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -1663,6 +1865,40 @@
         "processingLevel": 4,
         "capturedAt": "2026-01-05"
       },
+      "additives": [
+        {
+          "id": "add-tartrazine",
+          "name": "Tartrazine",
+          "eNumber": "E102",
+          "concern": "high",
+          "rationale": "Synthetic dye linked to hyperactivity in children in some studies; high concern."
+        },
+        {
+          "id": "add-caramel-color",
+          "name": "Caramel colour (class IV)",
+          "eNumber": "E150d",
+          "concern": "moderate",
+          "rationale": "Class IV caramel colour may contain trace 4-MEI; moderate concern at high intake."
+        }
+      ],
+      "safetyTriggers": [
+        {
+          "kind": "contaminant",
+          "parameterCode": "lead_mg_kg",
+          "level": "caution"
+        }
+      ],
+      "testInfo": {
+        "batchId": "batch-b02-c1",
+        "cycleNumber": 1,
+        "labName": "Clearpath Testing Services",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2002",
+        "purchaseStore": "CityBasket Online",
+        "purchaseDate": "2026-07-28",
+        "expiryDate": "2027-01-28",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -1811,6 +2047,27 @@
         "vegMark": "veg",
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [
+        {
+          "id": "add-sodium-benzoate",
+          "name": "Sodium benzoate",
+          "eNumber": "E211",
+          "concern": "moderate",
+          "rationale": "Preservative; moderate concern when combined with ascorbic acid (benzene formation risk)."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b03-c2",
+        "cycleNumber": 2,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2004",
+        "purchaseStore": "FreshCart Supermarket",
+        "purchaseDate": "2026-08-18",
+        "expiryDate": "2027-02-18",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [
@@ -1971,6 +2228,25 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [
+        {
+          "kind": "allergen",
+          "allergenCode": "peanut",
+          "level": "caution"
+        }
+      ],
+      "testInfo": {
+        "batchId": "batch-b04-c1",
+        "cycleNumber": 1,
+        "labName": "Clearpath Testing Services",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2005",
+        "purchaseStore": "QuickBuy Grocery",
+        "purchaseDate": "2026-08-22",
+        "expiryDate": "2027-02-22",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -2120,6 +2396,19 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b05-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2006",
+        "purchaseStore": "MetroFresh Stores",
+        "purchaseDate": "2026-09-01",
+        "expiryDate": "2027-03-01",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -2267,6 +2556,34 @@
         "vegMark": "veg",
         "processingLevel": 3,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [
+        {
+          "id": "add-caramel-color",
+          "name": "Caramel colour (class IV)",
+          "eNumber": "E150d",
+          "concern": "moderate",
+          "rationale": "Class IV caramel colour may contain trace 4-MEI; moderate concern at high intake."
+        },
+        {
+          "id": "add-cellulose-gum",
+          "name": "Cellulose gum",
+          "eNumber": "E466",
+          "concern": "low",
+          "rationale": "Common thickener with low concern at typical use levels."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b06-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2007",
+        "purchaseStore": "GreenMart Retail",
+        "purchaseDate": "2026-07-15",
+        "expiryDate": "2027-01-15",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [
@@ -2417,6 +2734,19 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b07-c1",
+        "cycleNumber": 1,
+        "labName": "Clearpath Testing Services",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2008",
+        "purchaseStore": "CityBasket Online",
+        "purchaseDate": "2026-08-05",
+        "expiryDate": "2027-02-05",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -2566,6 +2896,19 @@
         "processingLevel": 1,
         "capturedAt": "2026-01-05"
       },
+      "additives": [],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b08-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2009",
+        "purchaseStore": "FreshCart Supermarket",
+        "purchaseDate": "2026-08-28",
+        "expiryDate": "2027-02-28",
+        "methodologyVersion": "v1.0-draft"
+      },
       "premium": {
         "labelVsLab": [
           {
@@ -2713,6 +3056,34 @@
         "vegMark": "veg",
         "processingLevel": 4,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [
+        {
+          "id": "add-sucralose",
+          "name": "Sucralose",
+          "eNumber": "E955",
+          "concern": "low",
+          "rationale": "Artificial sweetener; low concern at typical intake levels."
+        },
+        {
+          "id": "add-msg",
+          "name": "Monosodium glutamate",
+          "eNumber": "E621",
+          "concern": "moderate",
+          "rationale": "Flavour enhancer; moderate concern for sensitive individuals at high intake."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b09-c1",
+        "cycleNumber": 1,
+        "labName": "Northstar Analytical Labs",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2010",
+        "purchaseStore": "QuickBuy Grocery",
+        "purchaseDate": "2026-07-10",
+        "expiryDate": "2027-01-10",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [
@@ -2862,6 +3233,27 @@
         "vegMark": "veg",
         "processingLevel": 2,
         "capturedAt": "2026-01-05"
+      },
+      "additives": [
+        {
+          "id": "add-caramel-color",
+          "name": "Caramel colour (class IV)",
+          "eNumber": "E150d",
+          "concern": "moderate",
+          "rationale": "Class IV caramel colour may contain trace 4-MEI; moderate concern at high intake."
+        }
+      ],
+      "safetyTriggers": [],
+      "testInfo": {
+        "batchId": "batch-b10-c1",
+        "cycleNumber": 1,
+        "labName": "Clearpath Testing Services",
+        "labAccreditation": "NABL",
+        "lotNumber": "LOT-2026-2011",
+        "purchaseStore": "MetroFresh Stores",
+        "purchaseDate": "2026-08-15",
+        "expiryDate": "2027-02-15",
+        "methodologyVersion": "v1.0-draft"
       },
       "premium": {
         "labelVsLab": [

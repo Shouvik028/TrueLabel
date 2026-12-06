@@ -1,5 +1,6 @@
 import { StyleSheet, Text } from 'react-native';
 
+import { formatDate } from '@/src/lib/format';
 import { useTheme } from '@/src/theme';
 
 export interface FreshnessTagProps {
@@ -8,15 +9,9 @@ export interface FreshnessTagProps {
   isStale: boolean;
 }
 
-const dateFormatter = new Intl.DateTimeFormat('en-GB', {
-  day: 'numeric',
-  month: 'short',
-  year: 'numeric',
-});
-
 export function FreshnessTag({ testedAt, isStale }: FreshnessTagProps) {
   const theme = useTheme();
-  const formattedDate = dateFormatter.format(new Date(testedAt));
+  const formattedDate = formatDate(testedAt);
   const label = isStale ? 'Stale — retest overdue' : `Tested ${formattedDate}`;
   const color = isStale ? theme.safetyColor('caution') : theme.colors.textMuted;
 

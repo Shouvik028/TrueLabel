@@ -6,4 +6,5 @@ export const queryKeys = {
   category: (categoryId: string, sort: SortKey | undefined) =>
     ['products', 'category', categoryId, sort ?? null] as const,
   detail: (id: string) => ['products', 'detail', id] as const,
+  alternatives: (id: string) => ['products', 'alternatives', id] as const,
 };
