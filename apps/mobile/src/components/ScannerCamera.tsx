@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { CameraView, type BarcodeScanningResult } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
 import { useRef, useState } from 'react';
@@ -6,10 +5,12 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useScanResolver } from '@/src/hooks/useScanResolver';
+import { useAnnounce } from '@/src/lib/a11y';
 import { updateInvalidStreak, type InvalidStreak } from '@/src/lib/barcode';
 import { useTheme } from '@/src/theme';
 
 import { Button } from './Button';
+import { Icon } from './Icon';
 
 const HINT_VISIBLE_MS = 2500;
 // Fixed colours on purpose: the camera feed is not themed.
@@ -32,6 +33,10 @@ export function ScannerCamera() {
   const lockedRef = useRef(false);
   const streakRef = useRef<InvalidStreak | null>(null);
   const hintTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const guideText = showHint ? 'Hold steady' : 'Line up the barcode inside the frame';
+  // Only the hint is spoken: it appears without focus moving, and iOS ignores accessibilityLiveRegion.
+  useAnnounce(showHint ? guideText : null);
 
   const clearHint = () => {
     if (hintTimer.current) clearTimeout(hintTimer.current);
@@ -101,7 +106,7 @@ export function ScannerCamera() {
           accessibilityLabel={torch ? 'Turn torch off' : 'Turn torch on'}
           accessibilityState={{ selected: torch }}
           style={[styles.torch, { width: theme.minTouchTarget, height: theme.minTouchTarget }]}>
-          <Ionicons name={torch ? 'flash' : 'flash-off'} size={22} color={ON_CAMERA} />
+          <Icon name={torch ? 'flash' : 'flash-off'} size={22} color={ON_CAMERA} />
         </Pressable>
       </View>
 
@@ -114,7 +119,7 @@ export function ScannerCamera() {
         <Text
           style={[theme.type.body, styles.onCamera, styles.guide, { marginTop: theme.spacing.lg }]}
           accessibilityLiveRegion="polite">
-          {showHint ? 'Hold steady' : 'Line up the barcode inside the frame'}
+          {guideText}
         </Text>
       </View>
 

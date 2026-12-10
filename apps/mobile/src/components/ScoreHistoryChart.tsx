@@ -90,8 +90,18 @@ export function ScoreHistoryChart({ entries }: ScoreHistoryChartProps) {
       </View>
 
       <View style={[styles.legend, { gap: theme.spacing.lg }]}>
-        <Text style={[theme.type.caption, { color: theme.colors.text }]}>━ Food Grade composite</Text>
-        <Text style={[theme.type.caption, { color: theme.colors.text }]}>╌ Label Accuracy</Text>
+        <Text
+          accessible
+          accessibilityLabel="Solid line: Food Grade composite"
+          style={[theme.type.caption, { color: theme.colors.text }]}>
+          ━ Food Grade composite
+        </Text>
+        <Text
+          accessible
+          accessibilityLabel="Dashed line: Label Accuracy"
+          style={[theme.type.caption, { color: theme.colors.text }]}>
+          ╌ Label Accuracy
+        </Text>
       </View>
 
       {ordered.length === 0 ? (

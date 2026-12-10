@@ -1,5 +1,6 @@
 import { Text, TextInput, View, type TextInputProps } from 'react-native';
 
+import { useAnnounce } from '@/src/lib/a11y';
 import { useTheme } from '@/src/theme';
 
 export interface TextFieldProps
@@ -15,16 +16,22 @@ export interface TextFieldProps
 export function TextField({ label, hint, error, required, ...input }: TextFieldProps) {
   const theme = useTheme();
   const describedBy = error ?? hint;
+  // iOS has no live regions: say the error when it appears or changes.
+  useAnnounce(error);
 
   return (
     <View style={{ gap: theme.spacing.xs }}>
-      <Text style={{ color: theme.colors.text, fontSize: theme.type.body.fontSize, fontWeight: '600' }}>
+      {/* The input's own label carries the name and "required"; reading this too would repeat it. */}
+      <Text
+        accessibilityElementsHidden
+        importantForAccessibility="no"
+        style={{ color: theme.colors.text, fontSize: theme.type.body.fontSize, fontWeight: '600' }}>
         {label}
         {required ? ' (required)' : ' (optional)'}
       </Text>
       <TextInput
         {...input}
-        accessibilityLabel={label}
+        accessibilityLabel={`${label}, ${required ? 'required' : 'optional'}`}
         accessibilityHint={describedBy}
         placeholderTextColor={theme.colors.textMuted}
         style={{

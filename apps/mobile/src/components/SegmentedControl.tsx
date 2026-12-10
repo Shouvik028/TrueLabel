@@ -43,7 +43,7 @@ export function SegmentedControl<T extends string>({
             style={[
               styles.segment,
               {
-                minHeight: theme.minTouchTarget - theme.spacing.sm,
+                minHeight: theme.minTouchTarget,
                 borderRadius: theme.radius.sm,
                 backgroundColor: selected ? theme.colors.accent : 'transparent',
               },
