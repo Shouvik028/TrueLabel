@@ -34,3 +34,4 @@ export * from './RequestRow';
 export * from './TextField';
 export * from './CompareControl';
 export * from './CompareTrayBar';
+export * from './GoalChips';

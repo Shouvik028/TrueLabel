@@ -1,6 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
-import { useMemo } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -37,7 +37,7 @@ import {
   isLockedRow,
 } from '@/src/lib/premiumGate';
 import { buildShareMessage } from '@/src/lib/shareMessage';
-import { useFavouritesStore, useIsFavourite } from '@/src/stores';
+import { useFavouritesStore, useIsFavourite, useRecentlyViewedStore } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
 const VEG_WORDS = { veg: 'Vegetarian', non_veg: 'Non-vegetarian' } as const;
@@ -56,6 +56,13 @@ export default function ProductScreen() {
   const trayCount = useCompareTray().count;
   const isFavourite = useIsFavourite(id);
   const toggleFavourite = useFavouritesStore((state) => state.toggle);
+  const recordView = useRecentlyViewedStore((state) => state.record);
+  const viewedId = data?.id;
+
+  // Only products that exist are recorded, once per page open.
+  useEffect(() => {
+    if (viewedId) recordView(viewedId);
+  }, [viewedId, recordView]);
 
   const topBar = (
     <View style={[styles.topBar, { paddingTop: insets.top + theme.spacing.sm }]}>
