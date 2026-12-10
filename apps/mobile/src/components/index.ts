@@ -32,3 +32,5 @@ export * from './SimulateScan';
 export * from './SegmentedControl';
 export * from './RequestRow';
 export * from './TextField';
+export * from './CompareControl';
+export * from './CompareTrayBar';

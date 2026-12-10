@@ -100,3 +100,42 @@ Check one product of each kind: a Safe A/B product, the Unsafe product, a Cautio
 - [ ] Keyboard does not cover the fields, and the form scrolls with the keyboard open
 - [ ] Home's "Most requested" shows the real top 3 and updates after you vote
 - [ ] VoiceOver: each vote button reads the product, the count and whether you have voted
+
+## 6. `feat/premium-and-compare` — Paywall, mock Premium and Compare (DECISIONS #25)
+
+Start with Premium off (Profile → Developer → Premium (mock) off) and a fresh install if you can, so Restore has nothing to find.
+
+**Paywall**
+- [ ] On a product page, tap "Unlock with Premium" on Contaminants: the paywall slides up as a modal (no more alert)
+- [ ] It shows the five benefits, Annual and Monthly cards each marked "Placeholder price, not final", the free-trial note and "no payment is taken"; Annual is selected first, and the selected card is clear without colour (filled radio + thicker border)
+- [ ] Tapping Monthly selects it; VoiceOver reads each card as a radio with plan, price and selected state
+- [ ] Terms and Privacy each show a placeholder alert
+- [ ] Restore purchases with no earlier purchase: alert "No purchases found"; nothing unlocks
+- [ ] Start free trial: button shows a spinner for about a second, the other buttons and Close are disabled meanwhile, then the paywall closes and you are back on the same product page, now unlocked (contaminants, score history, all label-vs-lab rows visible, no locks)
+- [ ] The Unlock buttons on Label vs lab, Score history and Better-rated alternatives also open the paywall
+- [ ] Close (X) and swiping the modal down both dismiss it without unlocking
+- [ ] With Premium already on, there are no lock buttons to tap
+
+**Restore and the Developer toggle**
+- [ ] Profile → Developer → turn Premium (mock) off: product sections lock again
+- [ ] Paywall → Restore purchases: alert "Purchase restored"; Continue closes the paywall and Premium is back on
+- [ ] On a fresh install, turn the Developer toggle on, then off: Restore still says "No purchases found" (the toggle is not a purchase)
+- [ ] Close and reopen the app: Premium state is kept
+- [ ] Vote weight follows Premium: with it on, a new test-request vote adds 2; with it off, 1
+
+**Compare tray**
+- [ ] A product page shows "Add to compare (0/3)"; tapping it changes to "In compare (1/3) · Remove" and a bar "Compare: 1 of 3 products · Open compare" appears at the bottom
+- [ ] Adding a 2nd and 3rd product (from other product pages) works and the counts update; the bar never hides the end of the page
+- [ ] On a 4th product, "Add to compare" shows "Compare holds up to 3 products. Remove one to add another." and nothing is added; VoiceOver announces it
+- [ ] Tapping "In compare … Remove" removes it and the count drops; the tray survives closing and reopening the app
+
+**Compare screen (Premium)**
+- [ ] With Premium off, "Open compare" opens the paywall; after Start free trial you land on Compare (not back on the product page), and Back returns to the product page
+- [ ] Columns show brand, name and variant, then Food Grade (letter and word), Label Accuracy (number and band word), Safety (icon and word), freshness, the six measured nutrients with units, and Additives
+- [ ] A nutrient with no lab value for a product shows "—"; the insufficient-data product shows "Not enough data" for Label Accuracy
+- [ ] A stale product shows "Stale — retest overdue"; the Unsafe product shows Grade F and the Unsafe pill
+- [ ] Tapping a product name opens its page; Remove under a column removes it from the tray at once
+- [ ] Removing every product shows "Nothing to compare yet" with a Browse products button; with fewer than 3 products "Add another product" goes to Search
+- [ ] With 3 products at the largest Dynamic Type size, the table scrolls sideways and stays readable
+- [ ] Turn Premium off (Profile → Developer), then open Compare from a product's tray bar: it goes to the paywall
+- [ ] Light and dark mode both look right on the paywall and on Compare

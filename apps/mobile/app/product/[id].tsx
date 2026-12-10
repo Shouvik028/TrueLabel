@@ -1,7 +1,7 @@
 import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
-import { Alert, Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
@@ -19,9 +19,13 @@ import {
   ScoreHistoryChart,
   SectionHeader,
   Button,
+  CompareControl,
+  CompareTrayBar,
 } from '@/src/components';
 import type { ProductDetail, ProductSummary } from '@/src/data';
+import { useCompareTray } from '@/src/hooks/useCompare';
 import { useAlternatives, useProduct } from '@/src/hooks/useProducts';
+import { useOpenPaywall, usePremium } from '@/src/hooks/usePremium';
 import { formatDate } from '@/src/lib/format';
 import { buildKeyFindings, safetyStatements } from '@/src/lib/keyFindings';
 import {
@@ -33,18 +37,10 @@ import {
   isLockedRow,
 } from '@/src/lib/premiumGate';
 import { buildShareMessage } from '@/src/lib/shareMessage';
-import { useFavouritesStore, useIsFavourite, usePremiumStore } from '@/src/stores';
+import { useFavouritesStore, useIsFavourite } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
 const VEG_WORDS = { veg: 'Vegetarian', non_veg: 'Non-vegetarian' } as const;
-
-/** Paywall lands in feat/premium-and-compare; until then explain how to preview Premium. */
-function promptUnlock() {
-  Alert.alert(
-    'Premium is not available yet',
-    'Subscriptions arrive in a later update. To preview Premium sections, turn on "Premium (mock)" in Profile → Developer.',
-  );
-}
 
 function openProduct(product: ProductSummary) {
   router.push({ pathname: '/product/[id]', params: { id: product.id } });
@@ -56,7 +52,8 @@ export default function ProductScreen() {
   const insets = useSafeAreaInsets();
   const { data, isPending } = useProduct(id);
   const { data: candidates } = useAlternatives(id);
-  const isPremium = usePremiumStore((state) => state.isPremium);
+  const { isPremium } = usePremium();
+  const trayCount = useCompareTray().count;
   const isFavourite = useIsFavourite(id);
   const toggleFavourite = useFavouritesStore((state) => state.toggle);
 
@@ -89,7 +86,7 @@ export default function ProductScreen() {
       <ScrollView
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.lg,
-          paddingBottom: insets.bottom + theme.spacing.xxl,
+          paddingBottom: insets.bottom + theme.spacing.xxl + (trayCount > 0 ? 72 : 0),
           gap: theme.spacing.xl,
         }}>
         {isPending ? <ProductPageSkeleton /> : null}
@@ -100,6 +97,7 @@ export default function ProductScreen() {
           <ProductSections product={data} candidates={candidates ?? []} isPremium={isPremium} />
         ) : null}
       </ScrollView>
+      <CompareTrayBar />
     </View>
   );
 }
@@ -134,6 +132,7 @@ interface ProductSectionsProps {
 
 function ProductSections({ product, candidates, isPremium }: ProductSectionsProps) {
   const theme = useTheme();
+  const promptUnlock = useOpenPaywall();
   const { labelVersion, testInfo, additives } = product;
 
   const findings = useMemo(() => buildKeyFindings(product), [product]);
@@ -166,6 +165,7 @@ function ProductSections({ product, candidates, isPremium }: ProductSectionsProp
   return (
     <>
       <ScoreHeader product={product} />
+      <CompareControl productId={product.id} productName={product.name} />
 
       {product.safety === 'unsafe' ? (
         <NoticeBanner tone="unsafe" icon="close-circle" messages={unsafeStatements.map((s) => s.text)} />
@@ -225,7 +225,7 @@ function ProductSections({ product, candidates, isPremium }: ProductSectionsProp
       {product.premium.labelVsLab.length > 0 ? (
         <View style={{ gap: theme.spacing.md }}>
           <SectionHeader title="Label vs lab" />
-          <LabelVsLabTable freeRows={labelVsLab.free} restRows={labelVsLab.rest} onUnlock={promptUnlock} />
+          <LabelVsLabTable freeRows={labelVsLab.free} restRows={labelVsLab.rest} onUnlock={() => promptUnlock()} />
         </View>
       ) : null}
 
@@ -234,7 +234,7 @@ function ProductSections({ product, candidates, isPremium }: ProductSectionsProp
         <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>
           Measured in the batch tested on {formatDate(product.publishedAt)}, compared with FSSAI limits.
         </Text>
-        <GatedSection locked={!isPremium} onUnlock={promptUnlock}>
+        <GatedSection locked={!isPremium} onUnlock={() => promptUnlock()}>
           <View style={{ gap: theme.spacing.sm }}>
             {contaminants.map((row) => (
               <ContaminantRow key={isLockedRow(row) ? row.key : row.parameterCode} row={row} />
@@ -245,7 +245,7 @@ function ProductSections({ product, candidates, isPremium }: ProductSectionsProp
 
       <View style={{ gap: theme.spacing.md }}>
         <SectionHeader title="Score history" />
-        <GatedSection locked={!isPremium} onUnlock={promptUnlock}>
+        <GatedSection locked={!isPremium} onUnlock={() => promptUnlock()}>
           <ScoreHistoryChart entries={history} />
         </GatedSection>
       </View>
@@ -261,7 +261,7 @@ function ProductSections({ product, candidates, isPremium }: ProductSectionsProp
               <ProductSummaryCard key={alt.id} product={alt} onPress={openProduct} />
             ))}
             {alternatives.lockedCount > 0 ? (
-              <GatedSection locked onUnlock={promptUnlock}>
+              <GatedSection locked onUnlock={() => promptUnlock()}>
                 <View style={{ gap: theme.spacing.sm }}>
                   {Array.from({ length: Math.min(alternatives.lockedCount, 3) }, (_, i) => (
                     <View

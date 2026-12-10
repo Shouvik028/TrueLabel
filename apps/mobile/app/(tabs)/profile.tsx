@@ -4,15 +4,15 @@ import { Pressable, ScrollView, Switch, StyleSheet, Text, View } from 'react-nat
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { SimulateScan } from '@/src/components';
-import { useOnboardingStore, usePremiumStore } from '@/src/stores';
+import { usePremium } from '@/src/hooks/usePremium';
+import { useOnboardingStore } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
 export default function ProfileScreen() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const resetOnboarding = useOnboardingStore((state) => state.reset);
-  const isPremium = usePremiumStore((state) => state.isPremium);
-  const setPremium = usePremiumStore((state) => state.setPremium);
+  const { isPremium, setPremiumForDev } = usePremium();
 
   const rowStyle = [
     styles.row,
@@ -55,7 +55,9 @@ export default function ProfileScreen() {
             </Text>
             <Switch
               value={isPremium}
-              onValueChange={setPremium}
+              onValueChange={(value) => {
+                void setPremiumForDev(value);
+              }}
               accessibilityRole="switch"
               accessibilityLabel="Premium (mock)"
               trackColor={{ true: theme.colors.premium }}

@@ -53,6 +53,8 @@ function Navigation() {
           options={{ presentation: 'transparentModal', animation: 'fade', contentStyle: { backgroundColor: 'transparent' } }}
         />
         <Stack.Screen name="methodology" />
+        <Stack.Screen name="compare" />
+        <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
         <Stack.Screen name="gallery" options={{ headerShown: true, title: 'Component gallery' }} />
       </Stack>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
