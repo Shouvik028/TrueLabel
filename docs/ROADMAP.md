@@ -54,8 +54,8 @@ Legend: 📱 = check on iPhone in Expo Go.
 - [x] Developer "simulate scan" input (Profile → Developer)
 - [x] Saved (favourites + scan history, local persistence for now)
 - [x] Test request queue with upvotes (local for now)
-- [ ] Compare (up to 3), Premium-gated
-- [ ] Paywall screen + `MockPremiumService` + Developer premium toggle
+- [x] Compare (up to 3), Premium-gated
+- [x] Paywall screen + `MockPremiumService` + Developer premium toggle
 - [ ] Methodology screen driven by `packages/core` config
 - [ ] Profile screen (goals, notifications list, privacy placeholders, about)
 - [ ] Offline caching of favourites and recently viewed (React Query persistence)

@@ -8,7 +8,9 @@ import {
   type CreateResult,
   type RequestItem,
 } from '@/src/lib/requests';
-import { usePremiumStore, useRequestsStore } from '@/src/stores';
+import { useRequestsStore } from '@/src/stores';
+
+import { usePremium } from './usePremium';
 
 /**
  * Screens read and change requests only through these hooks. Phase 3 swaps
@@ -36,7 +38,7 @@ export interface RequestActions {
 }
 
 export function useRequestActions(): RequestActions {
-  const isPremium = usePremiumStore((state) => state.isPremium);
+  const { isPremium } = usePremium();
   const weight = voteWeight(isPremium);
   const toggle = useRequestsStore((state) => state.toggleVote);
   const create = useRequestsStore((state) => state.create);

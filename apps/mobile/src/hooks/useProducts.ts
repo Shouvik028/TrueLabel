@@ -1,6 +1,12 @@
 import { keepPreviousData, useQueries, useQuery } from '@tanstack/react-query';
 
-import { getProductRepository, type ProductFilters, type ProductSummary, type SortKey } from '@/src/data';
+import {
+  getProductRepository,
+  type ProductDetail,
+  type ProductFilters,
+  type ProductSummary,
+  type SortKey,
+} from '@/src/data';
 import { pickSuggestions } from '@/src/lib/scanSuggestions';
 
 import { queryKeys } from './queryKeys';
@@ -74,4 +80,18 @@ export function useProductsByIds(ids: readonly string[]): ProductLookup {
     products: results.map((result) => result.data),
     isPending: results.some((result) => result.isPending),
   };
+}
+
+/**
+ * Full details (including Premium rows) for several products, for Compare.
+ * Pass an empty list unless the user is Premium so Premium values are never fetched for locked users.
+ */
+export function useProductDetails(ids: readonly string[]): (ProductDetail | null | undefined)[] {
+  const results = useQueries({
+    queries: ids.map((id) => ({
+      queryKey: queryKeys.detail(id),
+      queryFn: () => getProductRepository().getById(id),
+    })),
+  });
+  return results.map((result) => result.data);
 }
