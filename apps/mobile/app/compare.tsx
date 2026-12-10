@@ -1,22 +1,23 @@
-import { Ionicons } from '@expo/vector-icons';
-import { ACCURACY_BAND_WORDS } from '@truelabel/core';
+import { ACCURACY_BAND_WORDS, GRADE_WORDS, SAFETY_WORDS } from '@truelabel/core';
 import { router } from 'expo-router';
 import { useEffect, useMemo, type ReactNode } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, EmptyState, FreshnessTag, GradeBadge, SafetyPill, Skeleton } from '@/src/components';
+import { Button, EmptyState, FreshnessTag, GradeBadge, SafetyPill, Skeleton, Icon } from '@/src/components';
 import { useCompareTray } from '@/src/hooks/useCompare';
 import { usePremium } from '@/src/hooks/usePremium';
 import { useProductDetails } from '@/src/hooks/useProducts';
 import { buildCompareColumn, COMPARE_NUTRIENTS, type CompareColumn } from '@/src/lib/compareRows';
-import { formatNumber } from '@/src/lib/format';
+import { formatDate, formatNumber } from '@/src/lib/format';
 import { COMPARE_PATH } from '@/src/lib/paywallDestination';
 import { NUTRIENT_INFO } from '@/src/lib/parameters';
 import { useTheme } from '@/src/theme';
 
 const LABEL_WIDTH = 84;
 const COLUMN_MIN_WIDTH = 96;
+// Column widths grow with Dynamic Type so words don't break mid-word; the table scrolls sideways anyway.
+const MAX_WIDTH_SCALE = 3;
 
 export default function CompareScreen() {
   const theme = useTheme();
@@ -55,7 +56,7 @@ export default function CompareScreen() {
         title="Nothing to compare yet"
         message="Open a product and tap Add to compare. You can compare up to 3 products."
         actionLabel="Browse products"
-        onAction={() => router.push('/(tabs)/search')}
+        onAction={() => router.navigate('/search')}
       />
     );
   } else {
@@ -75,7 +76,7 @@ export default function CompareScreen() {
         {tray.count < tray.max ? (
           <Button
             label={tray.count === 1 ? 'Add another product' : `Add another product (${tray.count}/${tray.max})`}
-            onPress={() => router.push('/(tabs)/search')}
+            onPress={() => router.navigate('/search')}
           />
         ) : null}
       </>
@@ -109,12 +110,16 @@ interface CompareTableProps {
 function CompareTable({ columns, onRemove, onOpen }: CompareTableProps) {
   const theme = useTheme();
   const { ids } = useCompareTray();
+  const { fontScale } = useWindowDimensions();
+  const widthScale = Math.min(Math.max(fontScale, 1), MAX_WIDTH_SCALE);
+  const labelWidth = LABEL_WIDTH * widthScale;
+  const columnWidth = COLUMN_MIN_WIDTH * widthScale;
 
   const rows: { label: string; render: (c: CompareColumn) => ReactNode; text: (c: CompareColumn) => string }[] = [
     {
       label: 'Food Grade',
       render: (c) => <GradeBadge grade={c.grade} size="md" showWord />,
-      text: (c) => `grade ${c.grade}`,
+      text: (c) => `${c.grade}, ${GRADE_WORDS[c.grade]}`,
     },
     {
       label: 'Label Accuracy',
@@ -129,11 +134,15 @@ function CompareTable({ columns, onRemove, onOpen }: CompareTableProps) {
           ? ACCURACY_BAND_WORDS[c.accuracyBand]
           : `${Math.round(c.labelAccuracy)}, ${ACCURACY_BAND_WORDS[c.accuracyBand]}`,
     },
-    { label: 'Safety', render: (c) => <SafetyPill status={c.safety} />, text: (c) => c.safety },
+    {
+      label: 'Safety',
+      render: (c) => <SafetyPill status={c.safety} />,
+      text: (c) => SAFETY_WORDS[c.safety],
+    },
     {
       label: 'Freshness',
       render: (c) => <FreshnessTag testedAt={c.publishedAt} isStale={c.isStale} />,
-      text: (c) => (c.isStale ? 'stale, retest overdue' : `tested ${c.publishedAt}`),
+      text: (c) => (c.isStale ? 'stale, retest overdue' : `tested ${formatDate(c.publishedAt)}`),
     },
     ...COMPARE_NUTRIENTS.map((code) => {
       const info = NUTRIENT_INFO[code];
@@ -160,25 +169,26 @@ function CompareTable({ columns, onRemove, onOpen }: CompareTableProps) {
   return (
     <View>
       <View style={styles.row}>
-        <View style={{ width: LABEL_WIDTH }} />
+        <View style={{ width: labelWidth }} />
         {columns.map((column, index) => {
           const id = ids[index] ?? String(index);
           return (
-            <View key={id} style={[styles.cell, { gap: theme.spacing.xs, padding: theme.spacing.sm }]}>
+            <View key={id} style={[styles.cell, { width: columnWidth, gap: theme.spacing.xs, padding: theme.spacing.sm }]}>
               {column ? (
                 <>
                   <Pressable
                     onPress={() => onOpen(column.id)}
                     accessibilityRole="link"
-                    accessibilityLabel={`Open ${column.brandName} ${column.name}`}>
-                    <Text style={[theme.type.caption, { color: theme.colors.textMuted }]} numberOfLines={1}>
+                    accessibilityLabel={`Open ${column.brandName} ${column.name}`}
+                    style={{ minHeight: theme.minTouchTarget, justifyContent: 'center' }}>
+                    <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>
                       {column.brandName}
                     </Text>
-                    <Text style={[theme.type.body, { color: theme.colors.text, fontWeight: '600' }]} numberOfLines={3}>
+                    <Text style={[theme.type.body, { color: theme.colors.text, fontWeight: '600' }]}>
                       {column.name}
                     </Text>
                     {column.variant ? (
-                      <Text style={[theme.type.caption, { color: theme.colors.textMuted }]} numberOfLines={2}>
+                      <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>
                         {column.variant}
                       </Text>
                     ) : null}
@@ -196,7 +206,7 @@ function CompareTable({ columns, onRemove, onOpen }: CompareTableProps) {
                   column ? `Remove ${column.brandName} ${column.name} from compare` : 'Remove from compare'
                 }
                 style={[styles.remove, { minHeight: theme.minTouchTarget, gap: theme.spacing.xs }]}>
-                <Ionicons name="close-circle-outline" size={18} color={theme.colors.textMuted} />
+                <Icon name="close-circle-outline" size={18} color={theme.colors.textMuted} />
                 <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>Remove</Text>
               </Pressable>
             </View>
@@ -205,13 +215,17 @@ function CompareTable({ columns, onRemove, onOpen }: CompareTableProps) {
       </View>
       {rows.map((row) => (
         <View key={row.label} style={[styles.row, { borderTopColor: theme.colors.border, borderTopWidth: StyleSheet.hairlineWidth }]}>
-          <View style={{ width: LABEL_WIDTH, padding: theme.spacing.sm, justifyContent: 'center' }}>
+          {/* Hidden from screen readers: every cell below announces its own row label. */}
+          <View
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={{ width: labelWidth, padding: theme.spacing.sm, justifyContent: 'center' }}>
             <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>{row.label}</Text>
           </View>
           {columns.map((column, index) => (
             <View
               key={ids[index] ?? index}
-              style={[styles.cell, { padding: theme.spacing.sm, justifyContent: 'center' }]}
+              style={[styles.cell, { width: columnWidth, padding: theme.spacing.sm, justifyContent: 'center' }]}
               accessible={column ? true : false}
               accessibilityLabel={column ? `${row.label}, ${column.name}: ${row.text(column)}` : undefined}>
               {column ? row.render(column) : <Text style={{ color: theme.colors.textMuted }}>—</Text>}
@@ -227,6 +241,6 @@ const styles = StyleSheet.create({
   container: { flex: 1 },
   topBar: { flexDirection: 'row', paddingHorizontal: 8 },
   row: { flexDirection: 'row' },
-  cell: { width: COLUMN_MIN_WIDTH, minWidth: COLUMN_MIN_WIDTH },
+  cell: { minWidth: COLUMN_MIN_WIDTH },
   remove: { flexDirection: 'row', alignItems: 'center' },
 });

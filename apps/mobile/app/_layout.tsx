@@ -60,7 +60,7 @@ function Navigation() {
         <Stack.Screen name="methodology" />
         <Stack.Screen name="compare" />
         <Stack.Screen name="paywall" options={{ presentation: 'modal' }} />
-        <Stack.Screen name="gallery" options={{ headerShown: true, title: 'Component gallery' }} />
+        {__DEV__ ? <Stack.Screen name="gallery" options={{ headerShown: true, title: 'Component gallery' }} /> : null}
       </Stack>
       <StatusBar style={theme.mode === 'dark' ? 'light' : 'dark'} />
     </NavigationThemeProvider>

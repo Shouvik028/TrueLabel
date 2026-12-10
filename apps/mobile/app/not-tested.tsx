@@ -68,7 +68,7 @@ export default function NotTestedSheet() {
                 tone="neutral"
                 icon="megaphone-outline"
                 title="Already requested"
-                messages={[`${existing.productName} · ${formatVotes(existing.totalVotes)}`]}
+                messages={[`${existing.productName} Â· ${formatVotes(existing.totalVotes)}`]}
               />
               <Button
                 label={existing.myVoteWeight === null ? 'Upvote this request' : 'Remove my vote'}

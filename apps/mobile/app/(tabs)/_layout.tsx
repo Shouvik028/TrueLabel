@@ -1,20 +1,30 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import type { ComponentProps } from 'react';
-import type { ColorValue } from 'react-native';
+import { Text, type ColorValue } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { ScanButton } from '@/src/components';
-import { useTheme } from '@/src/theme';
+import { Icon, ScanButton, type IconName } from '@/src/components';
+import { TYPE_SCALE, useTheme } from '@/src/theme';
 
-type IconName = keyof typeof Ionicons.glyphMap;
-type IconColor = ComponentProps<typeof Ionicons>['color'];
+type IconColor = ComponentProps<typeof Icon>['color'];
+
+// The tab bar has a fixed height (it also holds the raised Scan button), so its labels scale
+// with Dynamic Type only up to this multiplier, like the system tab bar. VoiceOver is unaffected.
+const TAB_LABEL_MAX_SCALE = 1.3;
 
 function tabIcon(active: IconName, inactive: IconName) {
   return function TabIcon({ color, size, focused }: { color: ColorValue; size: number; focused: boolean }) {
-    // The tab bar passes a plain colour string; Ionicons' prop type is narrower than ColorValue.
-    return <Ionicons name={focused ? active : inactive} size={size} color={color as IconColor} />;
+    // The tab bar passes a plain colour string; the icon's prop type is narrower than ColorValue.
+    return <Icon name={focused ? active : inactive} size={size} color={color as IconColor} />;
   };
+}
+
+function tabLabel({ color, children }: { color: ColorValue; children: string }) {
+  return (
+    <Text maxFontSizeMultiplier={TAB_LABEL_MAX_SCALE} numberOfLines={1} style={{ color, fontSize: TYPE_SCALE.micro.fontSize }}>
+      {children}
+    </Text>
+  );
 }
 
 const TAB_CONTENT_HEIGHT = 56;
@@ -29,7 +39,6 @@ export default function TabsLayout() {
         headerShown: false,
         tabBarActiveTintColor: theme.colors.accent,
         tabBarInactiveTintColor: theme.colors.textMuted,
-        tabBarLabelStyle: { fontSize: theme.type.micro.fontSize },
         tabBarStyle: {
           backgroundColor: theme.colors.bg,
           borderTopColor: theme.colors.border,
@@ -44,6 +53,7 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarAccessibilityLabel: 'Home',
+          tabBarLabel: tabLabel,
           tabBarIcon: tabIcon('home', 'home-outline'),
         }}
       />
@@ -52,6 +62,7 @@ export default function TabsLayout() {
         options={{
           title: 'Search',
           tabBarAccessibilityLabel: 'Search',
+          tabBarLabel: tabLabel,
           tabBarIcon: tabIcon('search', 'search-outline'),
         }}
       />
@@ -69,6 +80,7 @@ export default function TabsLayout() {
         options={{
           title: 'Saved',
           tabBarAccessibilityLabel: 'Saved',
+          tabBarLabel: tabLabel,
           tabBarIcon: tabIcon('bookmark', 'bookmark-outline'),
         }}
       />
@@ -77,6 +89,7 @@ export default function TabsLayout() {
         options={{
           title: 'Profile',
           tabBarAccessibilityLabel: 'Profile',
+          tabBarLabel: tabLabel,
           tabBarIcon: tabIcon('person', 'person-outline'),
         }}
       />
