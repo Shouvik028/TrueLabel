@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -7,6 +6,7 @@ import { DEV_BARCODES } from '@/src/lib/devBarcodes';
 import { useTheme } from '@/src/theme';
 
 import { Button } from './Button';
+import { Icon } from './Icon';
 
 const INVALID_MESSAGE = 'Invalid barcode';
 
@@ -82,7 +82,7 @@ export function SimulateScan() {
               gap: theme.spacing.md,
             },
           ]}>
-          <Ionicons name="barcode-outline" size={20} color={theme.colors.text} />
+          <Icon name="barcode-outline" size={20} color={theme.colors.text} />
           <View style={styles.sampleText}>
             <Text style={[theme.type.body, { color: theme.colors.text }]}>{item.barcode}</Text>
             <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>{item.label}</Text>

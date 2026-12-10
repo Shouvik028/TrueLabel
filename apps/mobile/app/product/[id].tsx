@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useMemo } from 'react';
 import { Pressable, ScrollView, Share, StyleSheet, Text, View } from 'react-native';
@@ -21,6 +20,7 @@ import {
   Button,
   CompareControl,
   CompareTrayBar,
+  Icon, type IconName,
 } from '@/src/components';
 import type { ProductDetail, ProductSummary } from '@/src/data';
 import { useCompareTray } from '@/src/hooks/useCompare';
@@ -77,7 +77,7 @@ export default function ProductScreen() {
             }}
           />
           <IconButton
-            icon={isFavourite ? 'heart' : 'heart-outline'}
+            icon={isFavourite ? 'bookmark' : 'bookmark-outline'}
             label={isFavourite ? 'Remove from saved' : 'Save this product'}
             selected={isFavourite}
             onPress={() => toggleFavourite(id)}
@@ -93,7 +93,8 @@ export default function ProductScreen() {
       <ScrollView
         contentContainerStyle={{
           paddingHorizontal: theme.spacing.lg,
-          paddingBottom: insets.bottom + theme.spacing.xxl + (trayCount > 0 ? 72 : 0),
+          // The compare bar sits below the scroll area and handles the bottom inset itself.
+          paddingBottom: (trayCount > 0 ? 0 : insets.bottom) + theme.spacing.xxl,
           gap: theme.spacing.xl,
         }}>
         {isPending ? <ProductPageSkeleton /> : null}
@@ -110,23 +111,24 @@ export default function ProductScreen() {
 }
 
 interface IconButtonProps {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   label: string;
   onPress: () => void;
+  /** Only for toggles (Save); omitted for plain actions such as Share. */
   selected?: boolean;
 }
 
-function IconButton({ icon, label, onPress, selected = false }: IconButtonProps) {
+function IconButton({ icon, label, onPress, selected }: IconButtonProps) {
   const theme = useTheme();
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      accessibilityState={{ selected }}
+      accessibilityState={selected === undefined ? undefined : { selected }}
       hitSlop={4}
       style={[styles.iconButton, { minWidth: theme.minTouchTarget, minHeight: theme.minTouchTarget }]}>
-      <Ionicons name={icon} size={24} color={selected ? theme.colors.accent : theme.colors.text} />
+      <Icon name={icon} size={24} color={selected === true ? theme.colors.accent : theme.colors.text} />
     </Pressable>
   );
 }
@@ -322,11 +324,11 @@ function ProductSections({ product, candidates, isPremium }: ProductSectionsProp
         accessibilityRole="link"
         accessibilityLabel="How we score"
         style={[styles.link, { minHeight: theme.minTouchTarget, gap: theme.spacing.sm }]}>
-        <Ionicons name="flask-outline" size={20} color={theme.colors.accent} />
+        <Icon name="flask-outline" size={20} color={theme.colors.accent} />
         <Text style={[theme.type.body, { color: theme.colors.accent, fontWeight: '600', flex: 1 }]}>
           How we score
         </Text>
-        <Ionicons name="chevron-forward" size={18} color={theme.colors.textMuted} />
+        <Icon name="chevron-forward" size={18} color={theme.colors.textMuted} />
       </Pressable>
     </>
   );

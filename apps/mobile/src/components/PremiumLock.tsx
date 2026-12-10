@@ -1,9 +1,9 @@
-import { Ionicons } from '@expo/vector-icons';
 import { BlurView } from 'expo-blur';
 import type { ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '@/src/theme';
+import { Icon } from './Icon';
 
 function hexToRgba(hex: string, alpha: number): string {
   const r = parseInt(hex.slice(1, 3), 16);
@@ -39,7 +39,7 @@ export function PremiumLock({ children, onUnlock, label = 'Unlock with Premium' 
         style={[StyleSheet.absoluteFill, { backgroundColor: hexToRgba(theme.colors.bg, 0.45) }]}
       />
       <View style={[styles.content, { gap: theme.spacing.sm, padding: theme.spacing.lg }]}>
-        <Ionicons name="lock-closed" size={28} color={theme.colors.premium} />
+        <Icon name="lock-closed" size={28} color={theme.colors.premium} />
         <Pressable
           onPress={onUnlock}
           accessibilityRole="button"

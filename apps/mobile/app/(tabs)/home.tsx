@@ -1,16 +1,18 @@
-import { Ionicons } from '@expo/vector-icons';
-import { router } from 'expo-router';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useFocusEffect } from 'expo-router';
+import { useCallback } from 'react';
+import { BackHandler, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import {
   CardListSkeleton,
   EmptyState,
   HomeSkeleton,
+  OfflineBanner,
   ProductSummaryCard,
   RequestRow,
   SearchBar,
   SectionHeader,
+  Icon,
 } from '@/src/components';
 import { CATEGORIES, type ProductSummary } from '@/src/data';
 import { useProductsByCategory, useProductsByIds, useRecentlyTested } from '@/src/hooks/useProducts';
@@ -68,6 +70,18 @@ export default function HomeScreen() {
   const mostRequested = useRequestQueue().slice(0, MOST_REQUESTED_LIMIT);
   const isInitialLoad = recent.isPending && whey.isPending && bars.isPending;
 
+  // Android: Home is the root. Back here leaves the app, whatever is underneath in the stack
+  // (for example the onboarding screens). Only active while Home is the focused screen.
+  useFocusEffect(
+    useCallback(() => {
+      const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
+        BackHandler.exitApp();
+        return true;
+      });
+      return () => subscription.remove();
+    }, []),
+  );
+
   return (
     <ScrollView
       style={{ backgroundColor: theme.colors.bg }}
@@ -99,12 +113,14 @@ export default function HomeScreen() {
               backgroundColor: theme.colors.accent,
             },
           ]}>
-          <Ionicons name="barcode-outline" size={22} color={theme.colors.accentOn} />
+          <Icon name="barcode-outline" size={22} color={theme.colors.accentOn} />
           <Text style={{ color: theme.colors.accentOn, fontSize: theme.type.body.fontSize, fontWeight: '600' }}>
             Scan a barcode
           </Text>
         </Pressable>
       </View>
+
+      <OfflineBanner />
 
       {isInitialLoad ? (
         <HomeSkeleton />

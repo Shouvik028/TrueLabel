@@ -1,4 +1,5 @@
 import { ACCURACY_BAND_WORDS, GRADES, type AccuracyBand, type Grade } from '@truelabel/core';
+import { Redirect } from 'expo-router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
 import {
@@ -37,7 +38,17 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   );
 }
 
+/**
+ * Development-only component gallery. Every file under app/ is a route whether or not the
+ * layout registers it, so the guard lives here: a release build redirects to the start screen.
+ * Nothing in production links to this route (Profile's Developer section is also __DEV__-only).
+ */
 export default function GalleryScreen() {
+  if (!__DEV__) return <Redirect href="/" />;
+  return <Gallery />;
+}
+
+function Gallery() {
   const theme = useTheme();
 
   return (

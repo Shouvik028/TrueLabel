@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router, Stack, useLocalSearchParams, type Href } from 'expo-router';
 import { useCallback, useState } from 'react';
 import {
@@ -19,6 +18,7 @@ import { parsePaywallDestination } from '@/src/lib/paywallDestination';
 import { PLAN_OFFERS, PREMIUM_BENEFITS, TRIAL_DAYS_PLACEHOLDER } from '@/src/lib/premiumPlans';
 import type { PremiumPlan } from '@/src/services';
 import { useTheme } from '@/src/theme';
+import { Icon, type IconName } from '@/src/components';
 
 type Busy = 'purchase' | 'restore' | null;
 
@@ -84,7 +84,7 @@ export default function PaywallScreen() {
           accessibilityLabel="Close"
           accessibilityState={{ disabled }}
           style={[styles.close, { minWidth: theme.minTouchTarget, minHeight: theme.minTouchTarget }]}>
-          <Ionicons name="close" size={26} color={theme.colors.text} />
+          <Icon name="close" size={26} color={theme.colors.text} />
         </Pressable>
       </View>
 
@@ -95,7 +95,7 @@ export default function PaywallScreen() {
           gap: theme.spacing.lg,
         }}>
         <View style={{ gap: theme.spacing.sm }}>
-          <Ionicons name="star" size={32} color={theme.colors.premium} />
+          <Icon name="star" size={32} color={theme.colors.premium} />
           <Text style={[theme.type.display, { color: theme.colors.text }]} accessibilityRole="header">
             TrueLabel Premium
           </Text>
@@ -107,8 +107,8 @@ export default function PaywallScreen() {
         <View style={{ gap: theme.spacing.md }}>
           {PREMIUM_BENEFITS.map((benefit) => (
             <View key={benefit.text} style={[styles.benefit, { gap: theme.spacing.md }]}>
-              <Ionicons
-                name={benefit.icon as keyof typeof Ionicons.glyphMap}
+              <Icon
+                name={benefit.icon as IconName}
                 size={22}
                 color={theme.colors.premium}
               />
@@ -117,7 +117,7 @@ export default function PaywallScreen() {
           ))}
         </View>
 
-        <View style={{ gap: theme.spacing.md }} accessibilityRole="radiogroup">
+        <View style={{ gap: theme.spacing.md }} accessibilityRole="radiogroup" accessibilityLabel="Plan">
           {PLAN_OFFERS.map((plan) => {
             const isSelected = plan.id === selected;
             const price = `₹${formatNumber(plan.priceInr, 0)} / ${plan.period}`;
@@ -141,7 +141,7 @@ export default function PaywallScreen() {
                     gap: theme.spacing.md,
                   },
                 ]}>
-                <Ionicons
+                <Icon
                   name={isSelected ? 'radio-button-on' : 'radio-button-off'}
                   size={24}
                   color={isSelected ? theme.colors.premium : theme.colors.textMuted}

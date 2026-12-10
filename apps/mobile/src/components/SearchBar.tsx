@@ -1,7 +1,7 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { useTheme } from '@/src/theme';
+import { Icon } from './Icon';
 
 export interface SearchBarProps {
   placeholder?: string;
@@ -39,11 +39,11 @@ export function SearchBar({
     return (
       <Pressable
         onPress={onPress}
-        accessibilityRole="search"
+        accessibilityRole="button"
         accessibilityLabel="Search products"
         accessibilityHint="Opens the Search tab"
         style={containerStyle}>
-        <Ionicons name="search" size={20} color={theme.colors.textMuted} />
+        <Icon name="search" size={20} color={theme.colors.textMuted} />
         <Text style={{ color: theme.colors.textMuted, fontSize: theme.type.body.fontSize }}>{placeholder}</Text>
       </Pressable>
     );
@@ -51,7 +51,7 @@ export function SearchBar({
 
   return (
     <View style={containerStyle}>
-      <Ionicons name="search" size={20} color={theme.colors.textMuted} />
+      <Icon name="search" size={20} color={theme.colors.textMuted} />
       <TextInput
         value={value}
         onChangeText={onChangeText}
@@ -72,7 +72,7 @@ export function SearchBar({
           accessibilityLabel="Clear search text"
           hitSlop={8}
           style={styles.clear}>
-          <Ionicons name="close-circle" size={20} color={theme.colors.textMuted} />
+          <Icon name="close-circle" size={20} color={theme.colors.textMuted} />
         </Pressable>
       ) : null}
     </View>

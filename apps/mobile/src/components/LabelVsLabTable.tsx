@@ -1,13 +1,14 @@
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { LabelVsLabRow } from '@/src/data';
+import { useLargeText } from '@/src/hooks/useLargeText';
 import { formatNumber } from '@/src/lib/format';
 import { NUTRIENT_INFO, nutrientName } from '@/src/lib/parameters';
 import { isLockedRow, type GatedRow } from '@/src/lib/premiumGate';
 import { useTheme } from '@/src/theme';
 
 import { GatedSection } from './GatedSection';
+import { Icon } from './Icon';
 
 export interface LabelVsLabTableProps {
   /** Always real rows (energy, protein, sugar when present). */
@@ -19,10 +20,19 @@ export interface LabelVsLabTableProps {
 
 function TableRow({ row }: { row: GatedRow<LabelVsLabRow> }) {
   const theme = useTheme();
+  const { large } = useLargeText();
   const locked = isLockedRow(row);
   const cell = [theme.type.body, { color: theme.colors.text }];
 
   if (locked) {
+    if (large) {
+      return (
+        <View style={{ paddingVertical: theme.spacing.md }}>
+          <Text style={[...cell, styles.stackedName]}>{nutrientName(row.code)}</Text>
+          <Text style={cell}>Declared —, measured —</Text>
+        </View>
+      );
+    }
     return (
       <View style={[styles.row, { paddingVertical: theme.spacing.md }]}>
         <Text style={[...cell, styles.nameCol]}>{nutrientName(row.code)}</Text>
@@ -40,6 +50,29 @@ function TableRow({ row }: { row: GatedRow<LabelVsLabRow> }) {
   const pct = row.deviationPct === null ? null : Math.round(row.deviationPct);
   const diffLabel = diffWord && pct !== null ? `${pct}% ${diffWord}` : 'no difference';
 
+  if (large) {
+    // Four columns cannot hold large text without breaking words, so each row stacks.
+    return (
+      <View
+        accessible
+        accessibilityLabel={`${name}: declared ${formatNumber(row.label)} ${unit}, measured ${formatNumber(row.lab)} ${unit}, ${diffLabel}${highlighted ? ', outside tolerance' : ''}`}
+        style={{ paddingVertical: theme.spacing.md }}>
+        <Text style={[...cell, styles.stackedName]}>{name}</Text>
+        <Text style={cell}>
+          Declared {formatNumber(row.label)} {unit} · Measured {formatNumber(row.lab)} {unit}
+        </Text>
+        <View style={styles.stackedDiff}>
+          {diffWord ? (
+            <Icon name={row.direction === 'over' ? 'arrow-up' : 'arrow-down'} size={14} color={diffColor} />
+          ) : null}
+          <Text style={[theme.type.body, { color: diffColor, fontWeight: highlighted ? '700' : '400' }]}>
+            {diffWord && pct !== null ? `${pct}% ${diffWord}` : 'No difference'}
+          </Text>
+        </View>
+      </View>
+    );
+  }
+
   return (
     <View
       accessible
@@ -54,7 +87,7 @@ function TableRow({ row }: { row: GatedRow<LabelVsLabRow> }) {
       </Text>
       <View style={[styles.diffCol, styles.diff]}>
         {diffWord ? (
-          <Ionicons name={row.direction === 'over' ? 'arrow-up' : 'arrow-down'} size={14} color={diffColor} />
+          <Icon name={row.direction === 'over' ? 'arrow-up' : 'arrow-down'} size={14} color={diffColor} />
         ) : null}
         <Text style={[theme.type.body, { color: diffColor, fontWeight: highlighted ? '700' : '400' }]}>
           {pct === null ? '—' : `${pct}%`}
@@ -72,6 +105,7 @@ function TableRow({ row }: { row: GatedRow<LabelVsLabRow> }) {
  */
 export function LabelVsLabTable({ freeRows, restRows, onUnlock }: LabelVsLabTableProps) {
   const theme = useTheme();
+  const { large } = useLargeText();
   const locked = restRows.some(isLockedRow);
   const header = [theme.type.caption, { color: theme.colors.textMuted, fontWeight: '600' as const }];
 
@@ -83,15 +117,17 @@ export function LabelVsLabTable({ freeRows, restRows, onUnlock }: LabelVsLabTabl
           borderRadius: theme.radius.md,
           paddingHorizontal: theme.spacing.lg,
         }}>
-        <View
-          accessibilityElementsHidden
-          importantForAccessibility="no-hide-descendants"
-          style={[styles.row, { paddingTop: theme.spacing.md }]}>
-          <Text style={[...header, styles.nameCol]}>Nutrient</Text>
-          <Text style={[...header, styles.valueCol]}>Declared</Text>
-          <Text style={[...header, styles.valueCol]}>Measured</Text>
-          <Text style={[...header, styles.diffCol]}>Diff.</Text>
-        </View>
+        {large ? null : (
+          <View
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+            style={[styles.row, { paddingTop: theme.spacing.md }]}>
+            <Text style={[...header, styles.nameCol]}>Nutrient</Text>
+            <Text style={[...header, styles.valueCol]}>Declared</Text>
+            <Text style={[...header, styles.valueCol]}>Measured</Text>
+            <Text style={[...header, styles.diffCol]}>Diff.</Text>
+          </View>
+        )}
         {freeRows.map((row) => (
           <TableRow key={row.code} row={row} />
         ))}
@@ -127,6 +163,14 @@ const styles = StyleSheet.create({
   diffCol: {
     flex: 0.9,
     textAlign: 'right',
+  },
+  stackedName: {
+    fontWeight: '600',
+  },
+  stackedDiff: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
   },
   diff: {
     flexDirection: 'row',

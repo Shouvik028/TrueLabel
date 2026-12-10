@@ -1,6 +1,7 @@
-import type { Grade } from '@truelabel/core';
+import { GRADE_WORDS, NOT_ASSESSED_WORD, SAFETY_WORDS, type Grade } from '@truelabel/core';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
+import { useLargeText } from '@/src/hooks/useLargeText';
 import { useTheme } from '@/src/theme';
 
 import { GradeBadge } from './GradeBadge';
@@ -27,6 +28,7 @@ export function ProductCard({
   onPress,
 }: ProductCardProps) {
   const theme = useTheme();
+  const { large } = useLargeText();
   const initials = productName
     .split(' ')
     .map((word) => word[0])
@@ -35,14 +37,22 @@ export function ProductCard({
     .join('')
     .toUpperCase();
   const subtitle = variant ? `${brandName} · ${variant}` : brandName;
+  // All three verdicts are spoken, not just the grade (DESIGN.md: verdict first).
+  const safetyWord = safetyStatus === 'not_assessed' ? NOT_ASSESSED_WORD : SAFETY_WORDS[safetyStatus];
+  const accuracyWords =
+    accuracyScore === null
+      ? 'label accuracy: not enough data'
+      : `label accuracy ${Math.round(accuracyScore)} out of 100`;
+  const spokenLabel = `${productName}, ${brandName}${variant ? `, ${variant}` : ''}. Food grade ${grade}, ${GRADE_WORDS[grade]}. ${accuracyWords}. Safety: ${safetyWord}`;
 
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
-      accessibilityLabel={`${productName}, ${brandName}${variant ? `, ${variant}` : ''}, grade ${grade}`}
+      accessibilityLabel={spokenLabel}
       style={[
         styles.container,
+        large && styles.containerLarge,
         {
           backgroundColor: theme.colors.surface,
           borderRadius: theme.radius.md,
@@ -60,12 +70,12 @@ export function ProductCard({
       </View>
       <View style={styles.info}>
         <Text
-          numberOfLines={1}
+          numberOfLines={large ? undefined : 2}
           style={[styles.name, { color: theme.colors.text, fontSize: theme.type.heading.fontSize }]}>
           {productName}
         </Text>
         <Text
-          numberOfLines={1}
+          numberOfLines={large ? undefined : 2}
           style={[
             styles.subtitle,
             { color: theme.colors.textMuted, fontSize: theme.type.caption.fontSize },
@@ -73,7 +83,7 @@ export function ProductCard({
           {subtitle}
         </Text>
       </View>
-      <View style={[styles.verdicts, { gap: theme.spacing.sm }]}>
+      <View style={[styles.verdicts, large && styles.verdictsLarge, { gap: theme.spacing.sm }]}>
         <GradeBadge grade={grade} size="sm" />
         <Text style={[styles.accuracy, { color: theme.colors.textMuted }]}>
           {accuracyScore === null ? '—' : Math.round(accuracyScore)}
@@ -89,9 +99,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  // At the largest text sizes the verdicts drop below the names instead of squeezing them.
+  containerLarge: {
+    flexWrap: 'wrap',
+  },
   thumbnail: {
-    width: 48,
-    height: 48,
+    // minimum, not fixed: the initials scale with Dynamic Type and must stay inside the tile.
+    minWidth: 48,
+    minHeight: 48,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -109,6 +124,13 @@ const styles = StyleSheet.create({
   subtitle: {},
   verdicts: {
     alignItems: 'flex-end',
+    flexShrink: 0,
+  },
+  verdictsLarge: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    flexBasis: '100%',
   },
   accuracy: {
     fontWeight: '600',

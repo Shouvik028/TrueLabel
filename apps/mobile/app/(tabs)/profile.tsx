@@ -1,11 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button, GoalChips, InfoRow, SimulateScan } from '@/src/components';
+import { Button, GoalChips, InfoRow, SimulateScan, Icon } from '@/src/components';
 import { useLocalDataSteps } from '@/src/hooks/useClearLocalData';
 import { usePremium } from '@/src/hooks/usePremium';
 import { clearLocalData, describeRemoval } from '@/src/lib/clearLocalData';
@@ -101,7 +100,7 @@ export default function ProfileScreen() {
       <Section title="Account">
         <View style={cardStyle}>
           <View style={[styles.row, { gap: theme.spacing.md }]}>
-            <Ionicons name="person-circle-outline" size={36} color={theme.colors.textMuted} />
+            <Icon name="person-circle-outline" size={36} color={theme.colors.textMuted} />
             <View style={styles.rowLabel}>
               <Text style={[theme.type.body, { color: theme.colors.text, fontWeight: '600' }]}>Not signed in</Text>
               <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>
@@ -176,16 +175,16 @@ export default function ProfileScreen() {
           accessibilityRole="button"
           accessibilityLabel="How we score"
           style={rowStyle}>
-          <Ionicons name="flask-outline" size={20} color={theme.colors.text} />
+          <Icon name="flask-outline" size={20} color={theme.colors.text} />
           <Text style={[theme.type.body, styles.rowLabel, { color: theme.colors.text }]}>How we score</Text>
-          <Ionicons name="chevron-forward" size={18} color={theme.colors.textMuted} />
+          <Icon name="chevron-forward" size={18} color={theme.colors.textMuted} />
         </Pressable>
       </Section>
 
       {__DEV__ ? (
         <Section title="Developer">
           <View style={rowStyle} accessible={false}>
-            <Ionicons name="star-outline" size={20} color={theme.colors.text} />
+            <Icon name="star-outline" size={20} color={theme.colors.text} />
             <Text style={[theme.type.body, styles.rowLabel, { color: theme.colors.text }]}>Premium (mock)</Text>
             <Switch
               value={isPremium}
@@ -206,9 +205,9 @@ export default function ProfileScreen() {
             accessibilityRole="button"
             accessibilityLabel="Open the component gallery"
             style={rowStyle}>
-            <Ionicons name="grid-outline" size={20} color={theme.colors.text} />
+            <Icon name="grid-outline" size={20} color={theme.colors.text} />
             <Text style={[theme.type.body, styles.rowLabel, { color: theme.colors.text }]}>Component gallery</Text>
-            <Ionicons name="chevron-forward" size={18} color={theme.colors.textMuted} />
+            <Icon name="chevron-forward" size={18} color={theme.colors.textMuted} />
           </Pressable>
           <Pressable
             onPress={() => {
@@ -218,7 +217,7 @@ export default function ProfileScreen() {
             accessibilityRole="button"
             accessibilityLabel="Reset onboarding"
             style={rowStyle}>
-            <Ionicons name="refresh-outline" size={20} color={theme.colors.text} />
+            <Icon name="refresh-outline" size={20} color={theme.colors.text} />
             <Text style={[theme.type.body, styles.rowLabel, { color: theme.colors.text }]}>Reset onboarding</Text>
           </Pressable>
         </Section>

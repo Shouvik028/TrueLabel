@@ -52,16 +52,16 @@ export function ContaminantRow({ row }: ContaminantRowProps) {
         { backgroundColor: theme.colors.surface, borderRadius: theme.radius.md, padding: theme.spacing.md, gap: theme.spacing.sm },
       ]}>
       <View style={styles.header}>
-        <Text style={[theme.type.body, { color: theme.colors.text, fontWeight: '600' }]}>{name}</Text>
-        <Text style={[theme.type.body, { color: theme.colors.text }]}>{measured}</Text>
+        <Text style={[theme.type.body, styles.shrink, { color: theme.colors.text, fontWeight: '600' }]}>{name}</Text>
+        <Text style={[theme.type.body, styles.shrink, styles.end, { color: theme.colors.text }]}>{measured}</Text>
       </View>
       <View style={[styles.track, { backgroundColor: theme.colors.border, borderRadius: theme.radius.sm }]}>
         <View style={{ width: `${fill}%`, height: '100%', backgroundColor: color, borderRadius: theme.radius.sm }} />
       </View>
       <View style={styles.header}>
-        <Text style={[theme.type.caption, { color: theme.colors.textMuted }]}>{limit}</Text>
+        <Text style={[theme.type.caption, styles.shrink, { color: theme.colors.textMuted }]}>{limit}</Text>
         {percent !== null ? (
-          <Text style={[theme.type.caption, { color, fontWeight: '600' }]}>{percent}% of limit</Text>
+          <Text style={[theme.type.caption, styles.shrink, styles.end, { color, fontWeight: '600' }]}>{percent}% of limit</Text>
         ) : null}
       </View>
     </View>
@@ -76,6 +76,8 @@ const styles = StyleSheet.create({
     alignItems: 'baseline',
     gap: 8,
   },
+  shrink: { flexShrink: 1 },
+  end: { textAlign: 'right' },
   track: {
     height: 8,
     overflow: 'hidden',

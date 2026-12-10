@@ -19,7 +19,8 @@ export function AccuracyMeter({ score, band }: AccuracyMeterProps) {
   return (
     <View
       style={styles.container}
-      accessibilityRole="progressbar"
+      accessible
+      accessibilityRole={hasScore ? 'progressbar' : 'text'}
       accessibilityLabel={hasScore ? `Label accuracy ${Math.round(score)} out of 100, ${word}` : `Label accuracy: ${word}`}
       accessibilityValue={hasScore ? { min: 0, max: 100, now: Math.round(score) } : undefined}>
       <View style={styles.header}>

@@ -1,6 +1,7 @@
 import { StyleSheet, Text, View } from 'react-native';
 
 import type { ProductSummary } from '@/src/data';
+import { useLargeText } from '@/src/hooks/useLargeText';
 import { useTheme } from '@/src/theme';
 
 import { AccuracyMeter } from './AccuracyMeter';
@@ -15,6 +16,7 @@ export interface ScoreHeaderProps {
 /** DESIGN.md §3: product page hero with image, names, the three verdicts side by side, and freshness. */
 export function ScoreHeader({ product }: ScoreHeaderProps) {
   const theme = useTheme();
+  const { large } = useLargeText();
   const initials = product.name
     .split(' ')
     .map((word) => word[0])
@@ -48,12 +50,12 @@ export function ScoreHeader({ product }: ScoreHeaderProps) {
           styles.verdicts,
           { backgroundColor: theme.colors.surface, borderRadius: theme.radius.lg, padding: theme.spacing.lg, gap: theme.spacing.lg },
         ]}>
-        <View style={[styles.gradeAndAccuracy, { gap: theme.spacing.lg }]}>
+        <View style={[styles.gradeAndAccuracy, large && styles.stacked, { gap: theme.spacing.lg }]}>
           <View style={styles.verdict}>
             <Text style={caption}>Food Grade</Text>
             <GradeBadge grade={product.grade} size="lg" showWord />
           </View>
-          <View style={[styles.verdict, styles.accuracy]}>
+          <View style={[styles.verdict, styles.accuracy, large && styles.accuracyStacked]}>
             <Text style={caption}>Label Accuracy</Text>
             <AccuracyMeter score={product.labelAccuracy} band={product.accuracyBand} />
           </View>
@@ -74,8 +76,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   tile: {
-    width: 72,
-    height: 72,
+    minWidth: 72,
+    minHeight: 72,
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -92,14 +94,23 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
   },
+  stacked: {
+    flexDirection: 'column',
+    alignItems: 'stretch',
+  },
   verdict: {
     gap: 6,
   },
   accuracy: {
     flex: 1,
   },
+  // flex: 1 would collapse to zero height in the stacked (column) layout.
+  accuracyStacked: {
+    flex: 0,
+  },
   safetyRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
   },
 });

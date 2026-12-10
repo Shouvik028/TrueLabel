@@ -1,12 +1,12 @@
 import { NOT_ASSESSED_WORD, SAFETY_WORDS, type SafetyStatus } from '@truelabel/core';
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '@/src/theme';
+import { Icon, type IconName } from './Icon';
 
 export type SafetyDisplayStatus = SafetyStatus | 'not_assessed';
 
-const ICONS: Record<SafetyDisplayStatus, keyof typeof Ionicons.glyphMap> = {
+const ICONS: Record<SafetyDisplayStatus, IconName> = {
   safe: 'shield-checkmark',
   caution: 'alert-circle',
   unsafe: 'close-circle',
@@ -34,9 +34,10 @@ export function SafetyPill({ status }: SafetyPillProps) {
           paddingVertical: theme.spacing.xs,
         },
       ]}
+      accessible
       accessibilityRole="text"
       accessibilityLabel={`Safety status: ${word}`}>
-      <Ionicons name={ICONS[status]} size={16} color={color} />
+      <Icon name={ICONS[status]} size={16} color={color} />
       <Text style={[styles.word, { color, fontSize: theme.type.caption.fontSize }]}>{word}</Text>
     </View>
   );

@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarButtonProps } from 'expo-router/js-tabs';
 import { Pressable, StyleSheet, View } from 'react-native';
 
 import { useTheme } from '@/src/theme';
+import { Icon } from './Icon';
 
 const BUTTON_SIZE = 60;
 const RAISE = 18;
@@ -40,7 +40,7 @@ export function ScanButton({ onPress, onLongPress, accessibilityState }: BottomT
             opacity: pressed ? PRESSED_OPACITY : 1,
           },
         ]}>
-        <Ionicons name="barcode-outline" size={30} color={theme.colors.accentOn} />
+        <Icon name="barcode-outline" size={30} color={theme.colors.accentOn} />
       </Pressable>
     </View>
   );
