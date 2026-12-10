@@ -56,9 +56,9 @@ Legend: 📱 = check on iPhone in Expo Go.
 - [x] Test request queue with upvotes (local for now)
 - [x] Compare (up to 3), Premium-gated
 - [x] Paywall screen + `MockPremiumService` + Developer premium toggle
-- [ ] Methodology screen driven by `packages/core` config
-- [ ] Profile screen (goals, notifications list, privacy placeholders, about)
-- [ ] Offline caching of favourites and recently viewed (React Query persistence)
+- [x] Methodology screen driven by `packages/core` config
+- [x] Profile screen (goals, notifications list, privacy placeholders, about)
+- [x] Offline caching of favourites and recently viewed (React Query persistence)
 - [ ] Accessibility pass (labels, roles, Dynamic Type at max size, VoiceOver spot check)
 - [ ] Remove component gallery from production navigation
 - [ ] 📱 Full consumer flow works end to end on iPhone with mock data

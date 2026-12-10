@@ -5,3 +5,4 @@ export * from './compareStore';
 export * from './favouritesStore';
 export * from './scanHistoryStore';
 export * from './requestsStore';
+export * from './recentlyViewedStore';

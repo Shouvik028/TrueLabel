@@ -6,6 +6,7 @@ interface FavouritesState {
   /** Product ids, newest first. */
   ids: string[];
   toggle: (productId: string) => void;
+  clear: () => void;
 }
 
 /**
@@ -16,6 +17,7 @@ export const useFavouritesStore = create<FavouritesState>()(
   persist(
     (set) => ({
       ids: [],
+      clear: () => set({ ids: [] }),
       toggle: (productId) =>
         set((state) => ({
           ids: state.ids.includes(productId)

@@ -139,3 +139,47 @@ Start with Premium off (Profile → Developer → Premium (mock) off) and a fres
 - [ ] With 3 products at the largest Dynamic Type size, the table scrolls sideways and stays readable
 - [ ] Turn Premium off (Profile → Developer), then open Compare from a product's tray bar: it goes to the paywall
 - [ ] Light and dark mode both look right on the paywall and on Compare
+
+## 7. `feat/profile-and-methodology` — Profile, Methodology and offline cache (DECISIONS #26)
+
+Reload the app first (shake → Reload) so the new cache layer starts clean.
+
+**Methodology**
+- [ ] Profile → About → "How we score" opens the page; Back returns to Profile. A product page's "How we score" link opens the same page
+- [ ] Top of the page says "Methodology v1.0-draft" and that the values are draft
+- [ ] Sections in order: How we test, The three scores, Food Grade, Nutrition weights, Additives and processing, Label Accuracy, Safety status, Test frequency and stale results, Independence policy
+- [ ] Food Grade shows weights 45% / 25% / 20% / 10% and the grade ranges A 80 and above down to F 0 to under 20
+- [ ] Label Accuracy shows tolerance ±10%, multiplier 1.5×, eight nutrient weights (largest first) and the four bands
+- [ ] Safety says Caution above 50% and Unsafe above 100% of the limit
+- [ ] Test frequency lists 1, 2 and 3 months, "usual interval 2 months", and "Stale after 30 days overdue"
+- [ ] Section titles are read as headings by VoiceOver; each row reads as "label: value"
+- [ ] Largest Dynamic Type: nothing is cut off, the page scrolls; light and dark both look right
+
+**Profile**
+- [ ] Account shows "Not signed in" and a disabled "Sign in comes soon" button
+- [ ] Dietary goals: chips match onboarding; tapping toggles with a check mark; leave the tab and come back (and close and reopen the app): your goals are kept
+- [ ] Notifications shows "No notifications yet"
+- [ ] Privacy: "Export my data" and "Delete my account" are visibly disabled and say they come with sign-in
+- [ ] About shows the app version (1.0.0), Methodology version v1.0-draft and the independence note
+- [ ] Developer section is visible in Expo Go (dev) with Premium (mock), Simulate scan, gallery and Reset onboarding, all still working
+
+**Clear all local data**
+- [ ] First create some data: save two products, scan or simulate a scan, add a product to Compare, search something, vote on a request, view a few products
+- [ ] Tap "Clear all local data" (red outlined button): an alert lists favourites, scan history, requests and votes, compare tray, recent searches, recently viewed, goals and onboarding, offline copy of product data, and says "Your Premium setting stays as it is"
+- [ ] Cancel does nothing; nothing is removed
+- [ ] Confirm "Clear all data" (red on iPhone): you land on the onboarding slides
+- [ ] After finishing onboarding: Saved is empty (favourites and history), Compare tray is empty, Search has no recent searches, Home has no "Recently viewed" row, your vote is gone from Requests, goals are empty
+- [ ] Premium state is unchanged (if it was on, it is still on; product sections are still unlocked)
+
+**Recently viewed**
+- [ ] Open three products: Home shows a "Recently viewed" row with the newest first
+- [ ] Reopen the first one: it moves to the front, with no duplicate
+- [ ] Open a product by scanning a Developer sample barcode: it also appears
+- [ ] Open more than 20 different products (use Search): the row never holds more than 20
+- [ ] Close and reopen the app: the row is still there
+
+**Offline cache**
+- [ ] With Wi-Fi on, browse Home, open two products, save one, then force-quit Expo Go from the app switcher
+- [ ] Turn on Airplane mode and reopen the project (use the recent project in Expo Go, or keep Metro reachable by turning only mobile data off if you use the tunnel): Home loads, Saved shows your favourite, the "Recently viewed" row shows both products, and their pages open with grades and scores
+- [ ] No red screen, and no endless spinners
+- [ ] After "Clear all local data" the offline copy is gone too (airplane mode, reopen: onboarding, then an empty Home)

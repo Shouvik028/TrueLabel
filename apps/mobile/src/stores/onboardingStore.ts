@@ -18,6 +18,8 @@ interface OnboardingState {
   hasOnboarded: boolean;
   goals: GoalId[];
   completeOnboarding: (goals?: GoalId[]) => void;
+  /** Edit goals later from Profile; does not touch `hasOnboarded`. */
+  setGoals: (goals: GoalId[]) => void;
   reset: () => void;
 }
 
@@ -27,6 +29,7 @@ export const useOnboardingStore = create<OnboardingState>()(
       hasOnboarded: false,
       goals: [],
       completeOnboarding: (goals = []) => set({ hasOnboarded: true, goals }),
+      setGoals: (goals) => set({ goals }),
       reset: () => set({ hasOnboarded: false, goals: [] }),
     }),
     {

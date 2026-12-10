@@ -21,6 +21,7 @@ interface RequestsState {
     weight: number,
   ) => CreateResult;
   toggleVote: (requestId: string, weight: number) => void;
+  clear: () => void;
 }
 
 function newId(): string {
@@ -48,6 +49,7 @@ export const useRequestsStore = create<RequestsState>()(
         }
         return result;
       },
+      clear: () => set({ created: [], votes: {} }),
       toggleVote: (requestId, weight) =>
         set((state) => ({ votes: toggleVote(state.votes, requestId, weight) })),
     }),
