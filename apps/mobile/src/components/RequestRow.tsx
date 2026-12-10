@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { formatVotes, type RequestItem } from '@/src/lib/requests';
 import { useTheme } from '@/src/theme';
+import { Icon } from './Icon';
 
 export interface RequestRowProps {
   item: RequestItem;
@@ -56,7 +56,7 @@ export function RequestRow({ item, onToggleVote, onPress }: RequestRowProps) {
               borderColor: voted ? theme.colors.accent : theme.colors.border,
             },
           ]}>
-          <Ionicons
+          <Icon
             name={voted ? 'arrow-up-circle' : 'arrow-up-circle-outline'}
             size={22}
             color={voted ? theme.colors.accentOn : theme.colors.accent}

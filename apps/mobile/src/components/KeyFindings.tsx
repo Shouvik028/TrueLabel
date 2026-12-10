@@ -20,7 +20,10 @@ export function KeyFindings({ findings }: KeyFindingsProps) {
       }}>
       {findings.map((finding) => (
         <View key={finding} style={[styles.row, { gap: theme.spacing.sm }]}>
-          <Text style={[theme.type.body, { color: theme.colors.textMuted }]} accessibilityElementsHidden>
+          <Text
+            style={[theme.type.body, { color: theme.colors.textMuted }]}
+            accessibilityElementsHidden
+            importantForAccessibility="no">
             •
           </Text>
           <Text style={[theme.type.body, styles.text, { color: theme.colors.text }]}>{finding}</Text>

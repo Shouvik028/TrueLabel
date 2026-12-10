@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '@/src/theme';
+import { Icon, type IconName } from './Icon';
 
 export interface EmptyStateProps {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   title: string;
   message: string;
   actionLabel?: string;
@@ -27,8 +27,9 @@ export function EmptyState({
 
   return (
     <View style={[styles.container, { padding: theme.spacing.xl, gap: theme.spacing.sm }]}>
-      <Ionicons name={icon} size={40} color={theme.colors.textMuted} />
+      <Icon name={icon} size={40} color={theme.colors.textMuted} />
       <Text
+        accessibilityRole="header"
         style={[styles.title, { color: theme.colors.text, fontSize: theme.type.heading.fontSize }]}>
         {title}
       </Text>

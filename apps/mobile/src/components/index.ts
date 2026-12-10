@@ -35,3 +35,5 @@ export * from './TextField';
 export * from './CompareControl';
 export * from './CompareTrayBar';
 export * from './GoalChips';
+export * from './Icon';
+export * from './OfflineBanner';

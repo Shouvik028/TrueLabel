@@ -1,11 +1,11 @@
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { useTheme } from '@/src/theme';
+import { Icon, type IconName } from './Icon';
 
 export interface NoticeBannerProps {
   tone: 'unsafe' | 'caution' | 'neutral';
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   title?: string;
   /** One line per fact; each is read as plain text. */
   messages: string[];
@@ -22,6 +22,7 @@ export function NoticeBanner({ tone, icon, title, messages }: NoticeBannerProps)
 
   return (
     <View
+      accessible
       accessibilityRole={tone === 'unsafe' ? 'alert' : 'text'}
       accessibilityLabel={[title, ...messages].filter(Boolean).join('. ')}
       style={[
@@ -34,7 +35,7 @@ export function NoticeBanner({ tone, icon, title, messages }: NoticeBannerProps)
           gap: theme.spacing.md,
         },
       ]}>
-      <Ionicons name={icon} size={22} color={accent} />
+      <Icon name={icon} size={22} color={accent} />
       <View style={[styles.body, { gap: theme.spacing.xs }]}>
         {title ? (
           <Text style={[theme.type.heading, { color: theme.colors.text }]}>{title}</Text>

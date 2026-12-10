@@ -1,13 +1,13 @@
-import { Ionicons } from '@expo/vector-icons';
 import { StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { useTheme } from '@/src/theme';
 
 import { EmptyState } from './EmptyState';
+import type { IconName } from './Icon';
 
 export interface PlaceholderScreenProps {
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   title: string;
   message: string;
 }
