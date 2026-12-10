@@ -1,8 +1,8 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRef, useState } from 'react';
 import {
   FlatList,
+  ScrollView,
   StyleSheet,
   Text,
   View,
@@ -12,13 +12,13 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/src/components';
+import { Button, Icon, type IconName } from '@/src/components';
 import { useOnboardingStore } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
 interface Slide {
   id: string;
-  icon: keyof typeof Ionicons.glyphMap;
+  icon: IconName;
   title: string;
   body: string;
 }
@@ -88,18 +88,23 @@ export default function OnboardingScreen() {
         onMomentumScrollEnd={onScrollEnd}
         getItemLayout={(_, i) => ({ length: width, offset: width * i, index: i })}
         renderItem={({ item }) => (
-          <View
-            style={[styles.slide, { width, padding: theme.spacing.xl, gap: theme.spacing.lg }]}
-            accessible
-            accessibilityLabel={`${item.title}. ${item.body}`}>
-            <Ionicons name={item.icon} size={88} color={theme.colors.accent} />
-            <Text style={[theme.type.title, styles.center, { color: theme.colors.text }]}>
-              {item.title}
-            </Text>
-            <Text style={[theme.type.body, styles.center, { color: theme.colors.textMuted }]}>
-              {item.body}
-            </Text>
-          </View>
+          // Scrollable so the text never clips at the largest Dynamic Type sizes.
+          <ScrollView
+            style={{ width }}
+            contentContainerStyle={[styles.slide, { padding: theme.spacing.xl, gap: theme.spacing.lg }]}>
+            <View
+              style={[styles.slideContent, { gap: theme.spacing.lg }]}
+              accessible
+              accessibilityLabel={`${item.title}. ${item.body}`}>
+              <Icon name={item.icon} size={88} color={theme.colors.accent} />
+              <Text style={[theme.type.title, styles.center, { color: theme.colors.text }]}>
+                {item.title}
+              </Text>
+              <Text style={[theme.type.body, styles.center, { color: theme.colors.textMuted }]}>
+                {item.body}
+              </Text>
+            </View>
+          </ScrollView>
         )}
       />
 
@@ -143,10 +148,11 @@ export default function OnboardingScreen() {
 const styles = StyleSheet.create({
   container: { flex: 1 },
   topRow: { alignItems: 'flex-end' },
-  slide: { alignItems: 'center', justifyContent: 'center' },
+  slide: { flexGrow: 1, alignItems: 'center', justifyContent: 'center' },
+  slideContent: { alignItems: 'center' },
   center: { textAlign: 'center' },
   footer: { alignItems: 'center' },
   dots: { flexDirection: 'row', gap: 6, alignItems: 'center' },
-  dot: { height: 8, borderRadius: 4 },
+  dot: { height: 8, borderRadius: 4 }, // decorative page indicator, not text
   fullWidth: { alignSelf: 'stretch' },
 });

@@ -4,7 +4,10 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useCompareTray, useOpenCompare } from '@/src/hooks/useCompare';
 import { useTheme } from '@/src/theme';
 
-/** Bar pinned to the bottom of the product page while the compare tray has products. */
+/**
+ * Bar at the bottom of the product page while the compare tray has products. It sits in the
+ * page's column layout (not over it), so it can never cover content at any text size.
+ */
 export function CompareTrayBar() {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -26,7 +29,7 @@ export function CompareTrayBar() {
           gap: theme.spacing.md,
         },
       ]}>
-      <Text style={[theme.type.body, { color: theme.colors.text, flex: 1 }]}>
+      <Text style={[theme.type.body, { color: theme.colors.text, flexGrow: 1, flexShrink: 1 }]}>
         Compare: {tray.count} of {tray.max} products
       </Text>
       <Pressable
@@ -50,11 +53,8 @@ export function CompareTrayBar() {
 
 const styles = StyleSheet.create({
   bar: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    bottom: 0,
     flexDirection: 'row',
+    flexWrap: 'wrap',
     alignItems: 'center',
     borderTopWidth: StyleSheet.hairlineWidth,
   },

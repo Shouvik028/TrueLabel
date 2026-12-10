@@ -27,14 +27,16 @@ export function GradeBadge({ grade, size = 'md', showWord = false }: GradeBadgeP
   return (
     <View
       style={styles.container}
+      accessible
       accessibilityRole="text"
       accessibilityLabel={`Food grade ${grade}, ${word}`}>
       <View
         style={[
           styles.badge,
           {
-            width: box,
-            height: box,
+            // minimum, not fixed: the letter scales with Dynamic Type and must never overflow the tile.
+            minWidth: box,
+            minHeight: box,
             borderRadius: theme.radius.sm,
             backgroundColor: fill,
           },

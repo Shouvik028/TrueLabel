@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import { useState } from 'react';
 import { AccessibilityInfo, Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { useCompareTray } from '@/src/hooks/useCompare';
 import { TRAY_FULL_MESSAGE } from '@/src/lib/compareTray';
 import { useTheme } from '@/src/theme';
+import { Icon } from './Icon';
 
 export interface CompareControlProps {
   productId: string;
@@ -55,7 +55,7 @@ export function CompareControl({ productId, productName }: CompareControlProps) 
             gap: theme.spacing.sm,
           },
         ]}>
-        <Ionicons
+        <Icon
           name={inTray ? 'checkmark-circle' : 'git-compare-outline'}
           size={20}
           color={inTray ? theme.colors.accent : theme.colors.text}

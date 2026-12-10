@@ -1,10 +1,10 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { ConcernLevel } from '@truelabel/core';
 import { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { AdditiveDetail } from '@/src/data';
 import { useTheme } from '@/src/theme';
+import { Icon, type IconName } from './Icon';
 
 const CONCERN_WORDS: Record<ConcernLevel, string> = {
   low: 'Low concern',
@@ -12,7 +12,7 @@ const CONCERN_WORDS: Record<ConcernLevel, string> = {
   high: 'High concern',
 };
 
-const CONCERN_ICONS: Record<ConcernLevel, keyof typeof Ionicons.glyphMap> = {
+const CONCERN_ICONS: Record<ConcernLevel, IconName> = {
   low: 'ellipse-outline',
   moderate: 'alert-circle-outline',
   high: 'alert-circle',
@@ -42,6 +42,8 @@ export function AdditiveRow({ additive }: AdditiveRowProps) {
       accessibilityLabel={`${additive.name}, ${additive.eNumber}, ${word}`}
       accessibilityHint={open ? 'Hides the rationale' : 'Shows the rationale'}
       accessibilityState={{ expanded: open }}
+      // The label replaces the children for screen readers, so the rationale is exposed as the value.
+      accessibilityValue={open ? { text: additive.rationale } : undefined}
       style={[
         styles.container,
         {
@@ -62,10 +64,10 @@ export function AdditiveRow({ additive }: AdditiveRowProps) {
             styles.chip,
             { borderColor: color, borderRadius: theme.radius.pill, paddingHorizontal: theme.spacing.sm, gap: 4 },
           ]}>
-          <Ionicons name={CONCERN_ICONS[additive.concern]} size={14} color={color} />
+          <Icon name={CONCERN_ICONS[additive.concern]} size={14} color={color} />
           <Text style={[theme.type.caption, { color, fontWeight: '600' }]}>{word}</Text>
         </View>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.textMuted} />
+        <Icon name={open ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.textMuted} />
       </View>
       {open ? (
         <Text style={[theme.type.caption, { color: theme.colors.text }]}>{additive.rationale}</Text>

@@ -26,7 +26,7 @@ export function Chip({
       onPress={onPress}
       accessibilityRole={accessibilityRole}
       accessibilityLabel={accessibilityLabel ?? label}
-      accessibilityState={{ selected }}
+      accessibilityState={accessibilityRole === 'radio' ? { selected, checked: selected } : { selected }}
       style={[
         styles.base,
         {
