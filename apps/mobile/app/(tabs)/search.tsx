@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import type { AccuracyBand, Grade, SafetyStatus } from '@truelabel/core';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
@@ -14,9 +13,11 @@ import {
   SearchBar,
   SortMenu,
   type FilterOption,
+  Icon,
 } from '@/src/components';
 import { CATEGORIES, type ProductFilters, type ProductSummary, type SortKey } from '@/src/data';
 import { useDebouncedValue } from '@/src/hooks/useDebouncedValue';
+import { useAnnounce } from '@/src/lib/a11y';
 import { useSearch } from '@/src/hooks/useProducts';
 import { useRecentSearchesStore } from '@/src/stores';
 import { useTheme } from '@/src/theme';
@@ -81,6 +82,10 @@ export default function SearchScreen() {
 
   const { data, isPending, isError, refetch } = useSearch(debouncedText, filters, sort);
 
+  // The count changes under VoiceOver as filters and text change; iOS needs it spoken (no live regions).
+  const countText = showResults && data ? (data.length === 1 ? '1 product' : `${data.length} products`) : null;
+  useAnnounce(countText);
+
   const setFilter = <K extends keyof ProductFilters>(key: K, value: ProductFilters[K]) =>
     setFilters((current) => ({ ...current, [key]: value }));
   const clearFilters = () => setFilters({});
@@ -109,11 +114,11 @@ export default function SearchScreen() {
           accessibilityLabel={showMoreFilters ? 'Hide grade, safety and accuracy filters' : 'Show grade, safety and accuracy filters'}
           accessibilityState={{ expanded: showMoreFilters }}
           style={[styles.toggle, { minHeight: theme.minTouchTarget, gap: theme.spacing.xs }]}>
-          <Ionicons name="options-outline" size={20} color={theme.colors.accent} />
+          <Icon name="options-outline" size={20} color={theme.colors.accent} />
           <Text style={{ color: theme.colors.accent, fontSize: theme.type.body.fontSize, fontWeight: '600' }}>
             {activeFilterCount > 0 ? `Filters (${activeFilterCount})` : 'Filters'}
           </Text>
-          <Ionicons name={showMoreFilters ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.accent} />
+          <Icon name={showMoreFilters ? 'chevron-up' : 'chevron-down'} size={16} color={theme.colors.accent} />
         </Pressable>
         {activeFilterCount > 0 ? (
           <Button label="Clear filters" variant="text" onPress={clearFilters} />
@@ -132,11 +137,11 @@ export default function SearchScreen() {
         </View>
       ) : null}
       <SortMenu value={sort} onChange={setSort} />
-      {showResults && data ? (
+      {countText ? (
         <Text
           accessibilityLiveRegion="polite"
           style={{ color: theme.colors.textMuted, fontSize: theme.type.caption.fontSize }}>
-          {data.length === 1 ? '1 product' : `${data.length} products`}
+          {countText}
         </Text>
       ) : null}
     </View>
@@ -165,7 +170,7 @@ export default function SearchScreen() {
               accessibilityRole="button"
               accessibilityLabel={`Search again for ${search}`}
               style={[styles.recent, { minHeight: theme.minTouchTarget, gap: theme.spacing.md }]}>
-              <Ionicons name="time-outline" size={20} color={theme.colors.textMuted} />
+              <Icon name="time-outline" size={20} color={theme.colors.textMuted} />
               <Text style={{ color: theme.colors.text, fontSize: theme.type.body.fontSize }}>{search}</Text>
             </Pressable>
           ))}

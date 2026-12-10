@@ -1,6 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { Button, GoalChips } from '@/src/components';
@@ -36,16 +36,17 @@ export default function GoalsScreen() {
           gap: theme.spacing.lg,
         },
       ]}>
-      <Text style={[theme.type.title, { color: theme.colors.text }]} accessibilityRole="header">
-        What matters to you?
-      </Text>
-      <Text style={[theme.type.body, { color: theme.colors.textMuted }]}>
-        Optional. Pick any goals that apply. You can change them later in Profile.
-      </Text>
+      {/* Scrolls on its own so the buttons below stay reachable at the largest text sizes. */}
+      <ScrollView contentContainerStyle={{ gap: theme.spacing.lg }} style={styles.spacer}>
+        <Text style={[theme.type.title, { color: theme.colors.text }]} accessibilityRole="header">
+          What matters to you?
+        </Text>
+        <Text style={[theme.type.body, { color: theme.colors.textMuted }]}>
+          Optional. Pick any goals that apply. You can change them later in Profile.
+        </Text>
 
-      <GoalChips selected={selected} onToggle={toggle} />
-
-      <View style={[styles.spacer, { gap: theme.spacing.sm }]} />
+        <GoalChips selected={selected} onToggle={toggle} />
+      </ScrollView>
 
       <Button label="Done" onPress={() => finish(selected)} />
       <Button label="Skip" variant="text" onPress={() => finish([])} accessibilityLabel="Skip goals" />

@@ -1,4 +1,3 @@
-import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { Alert, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
@@ -10,6 +9,7 @@ import {
   EmptyState,
   ProductSummaryCard,
   SegmentedControl,
+  Icon,
 } from '@/src/components';
 import type { ProductSummary } from '@/src/data';
 import { useProductsByIds } from '@/src/hooks/useProducts';
@@ -41,7 +41,7 @@ function Favourites() {
       <EmptyState
         icon="bookmark-outline"
         title="No favourites yet"
-        message="Tap the heart on a product page to keep it here."
+        message="Tap the bookmark on a product page to keep it here."
         actionLabel="Browse products"
         onAction={() => router.navigate('/search')}
       />
@@ -68,7 +68,7 @@ function Favourites() {
               accessibilityRole="button"
               accessibilityLabel={`Remove ${product?.name ?? 'product'} from favourites`}
               style={[styles.iconButton, { minWidth: theme.minTouchTarget, minHeight: theme.minTouchTarget }]}>
-              <Ionicons name="heart-dislike-outline" size={22} color={theme.colors.textMuted} />
+              <Icon name="bookmark" size={22} color={theme.colors.textMuted} />
             </Pressable>
           </View>
         );
