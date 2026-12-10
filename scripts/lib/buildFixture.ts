@@ -1,3 +1,5 @@
+import { createHash } from 'node:crypto';
+
 import {
   computeFreshness,
   computeProductScore,
@@ -234,9 +236,16 @@ export function buildFixture(): MockFixture {
     return detail;
   });
 
-  return {
+  const content = {
     methodologyVersion: METHODOLOGY_VERSION,
     generatedAsOf: GENERATED_ASOF,
     products,
   };
+
+  // Content hash of everything above (not of itself). The mobile app uses it as
+  // part of its offline-cache buster, so cached data is dropped whenever the
+  // fixture changes, with no hand-maintained version number.
+  const contentHash = createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 16);
+
+  return { ...content, contentHash };
 }

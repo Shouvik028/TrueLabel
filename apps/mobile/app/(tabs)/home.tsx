@@ -13,8 +13,9 @@ import {
   SectionHeader,
 } from '@/src/components';
 import { CATEGORIES, type ProductSummary } from '@/src/data';
-import { useProductsByCategory, useRecentlyTested } from '@/src/hooks/useProducts';
+import { useProductsByCategory, useProductsByIds, useRecentlyTested } from '@/src/hooks/useProducts';
 import { useRequestQueue } from '@/src/hooks/useRequests';
+import { useRecentlyViewedStore } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
 const RECENT_LIMIT = 8;
@@ -61,6 +62,9 @@ export default function HomeScreen() {
   // Subscribing here too means the first load shows one skeleton for the whole screen.
   const whey = useProductsByCategory(CATEGORIES[0]!.id, 'grade');
   const bars = useProductsByCategory(CATEGORIES[1]!.id, 'grade');
+  const viewedIds = useRecentlyViewedStore((state) => state.ids);
+  const viewed = useProductsByIds(viewedIds);
+  const viewedProducts = viewed.products.filter((p): p is ProductSummary => p != null);
   const mostRequested = useRequestQueue().slice(0, MOST_REQUESTED_LIMIT);
   const isInitialLoad = recent.isPending && whey.isPending && bars.isPending;
 
@@ -133,6 +137,23 @@ export default function HomeScreen() {
               </ScrollView>
             ) : null}
           </View>
+
+          {viewedProducts.length > 0 ? (
+            <View style={{ gap: theme.spacing.sm }}>
+              <SectionHeader title="Recently viewed" />
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                style={{ marginHorizontal: -theme.spacing.lg }}
+                contentContainerStyle={{ paddingHorizontal: theme.spacing.lg, gap: theme.spacing.md }}>
+                {viewedProducts.map((product) => (
+                  <View key={product.id} style={{ width: CAROUSEL_CARD_WIDTH }}>
+                    <ProductSummaryCard product={product} onPress={openProduct} />
+                  </View>
+                ))}
+              </ScrollView>
+            </View>
+          ) : null}
 
           {CATEGORIES.map((category) => (
             <TopInCategory key={category.id} categoryId={category.id} name={category.name} />

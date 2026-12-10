@@ -191,3 +191,13 @@ export const GRADE_THRESHOLDS: GradeThreshold[] = [
 // ---------------------------------------------------------------------------
 
 export const FRESHNESS_STALE_GRACE_DAYS = 30;
+
+// ---------------------------------------------------------------------------
+// Test cycles (PRD.md §4: per-product retest frequency)
+// ---------------------------------------------------------------------------
+
+/** Allowed per-product retest frequencies in months (1 = high-traffic or previously failing, 2 = default, 3 = stable). */
+export const TEST_FREQUENCY_MONTHS = [1, 2, 3] as const;
+
+/** Frequency used when a product has no explicit setting. */
+export const DEFAULT_TEST_FREQUENCY_MONTHS = 2;

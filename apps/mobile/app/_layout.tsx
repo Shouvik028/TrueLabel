@@ -3,7 +3,7 @@ import {
   DefaultTheme as NavigationDefaultTheme,
   ThemeProvider as NavigationThemeProvider,
 } from 'expo-router/react-navigation';
-import { QueryClientProvider } from '@tanstack/react-query';
+import { PersistQueryClientProvider } from '@tanstack/react-query-persist-client';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
@@ -11,6 +11,11 @@ import { useMemo, useState } from 'react';
 import 'react-native-reanimated';
 
 import { createQueryClient } from '@/src/data/queryClient';
+import {
+  QUERY_CACHE_BUSTER,
+  QUERY_CACHE_MAX_AGE_MS,
+  queryPersister,
+} from '@/src/data/queryPersistence';
 import { ThemeProvider, useTheme } from '@/src/theme';
 
 // Keep the splash up until app/index.tsx has seen the persisted onboarding state
@@ -66,10 +71,16 @@ export default function RootLayout() {
   const [queryClient] = useState(createQueryClient);
 
   return (
-    <QueryClientProvider client={queryClient}>
+    <PersistQueryClientProvider
+      client={queryClient}
+      persistOptions={{
+        persister: queryPersister,
+        maxAge: QUERY_CACHE_MAX_AGE_MS,
+        buster: QUERY_CACHE_BUSTER,
+      }}>
       <ThemeProvider>
         <Navigation />
       </ThemeProvider>
-    </QueryClientProvider>
+    </PersistQueryClientProvider>
   );
 }

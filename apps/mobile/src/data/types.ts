@@ -148,5 +148,7 @@ export interface ProductRepository {
 export interface MockFixture {
   methodologyVersion: string;
   generatedAsOf: string;
+  /** SHA-256 prefix of the fixture content, written by the generator. Feeds the offline-cache buster. */
+  contentHash: string;
   products: ProductDetail[];
 }

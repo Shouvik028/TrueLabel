@@ -1,10 +1,10 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { Button } from '@/src/components';
-import { GOAL_OPTIONS, useOnboardingStore, type GoalId } from '@/src/stores';
+import { Button, GoalChips } from '@/src/components';
+import { useOnboardingStore, type GoalId } from '@/src/stores';
 import { useTheme } from '@/src/theme';
 
 export default function GoalsScreen() {
@@ -43,38 +43,7 @@ export default function GoalsScreen() {
         Optional. Pick any goals that apply. You can change them later in Profile.
       </Text>
 
-      <View style={[styles.chips, { gap: theme.spacing.sm }]}>
-        {GOAL_OPTIONS.map((goal) => {
-          const active = selected.includes(goal.id);
-          return (
-            <Pressable
-              key={goal.id}
-              onPress={() => toggle(goal.id)}
-              accessibilityRole="checkbox"
-              accessibilityLabel={goal.label}
-              accessibilityState={{ checked: active }}
-              style={[
-                styles.chip,
-                {
-                  minHeight: theme.minTouchTarget,
-                  paddingHorizontal: theme.spacing.lg,
-                  borderRadius: theme.radius.pill,
-                  borderColor: active ? theme.colors.accent : theme.colors.border,
-                  backgroundColor: active ? theme.colors.accent : theme.colors.surface,
-                },
-              ]}>
-              <Text
-                style={[
-                  theme.type.body,
-                  { color: active ? theme.colors.accentOn : theme.colors.text },
-                ]}>
-                {active ? '✓ ' : ''}
-                {goal.label}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
+      <GoalChips selected={selected} onToggle={toggle} />
 
       <View style={[styles.spacer, { gap: theme.spacing.sm }]} />
 
@@ -86,7 +55,5 @@ export default function GoalsScreen() {
 
 const styles = StyleSheet.create({
   container: { flex: 1 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap' },
-  chip: { borderWidth: 1, alignItems: 'center', justifyContent: 'center' },
   spacer: { flex: 1 },
 });

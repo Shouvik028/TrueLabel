@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 
 import { GRADES, ACCURACY_BANDS, type Grade, type AccuracyBand } from '@truelabel/core';
@@ -13,6 +14,24 @@ describe('fixture drift', () => {
     const rebuilt = buildFixture();
     const committed = JSON.parse(readFileSync(FIXTURE_PATH, 'utf-8'));
     expect(rebuilt).toEqual(committed);
+  });
+});
+
+describe('fixture content hash', () => {
+  it('is a 16-character hex digest that changes when any product data changes', () => {
+    const fixture = buildFixture();
+    expect(fixture.contentHash).toMatch(/^[0-9a-f]{16}$/);
+    expect(buildFixture().contentHash).toBe(fixture.contentHash);
+    const content = {
+      methodologyVersion: fixture.methodologyVersion,
+      generatedAsOf: fixture.generatedAsOf,
+      products: fixture.products,
+    };
+    const edited = { ...content, products: content.products.map((p, i) => (i === 0 ? { ...p, name: `${p.name}!` } : p)) };
+    const recomputed = createHash('sha256').update(JSON.stringify(edited)).digest('hex').slice(0, 16);
+    expect(recomputed).not.toBe(fixture.contentHash);
+    // The hash covers exactly the fields the generator hashes, in order.
+    expect(createHash('sha256').update(JSON.stringify(content)).digest('hex').slice(0, 16)).toBe(fixture.contentHash);
   });
 });
 
